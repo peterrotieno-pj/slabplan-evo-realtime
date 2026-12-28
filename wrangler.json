@@ -1,0 +1,16 @@
+{
+	"compatibility_date": "2025-10-08",
+	"main": "src/index.ts",
+	"name": "slabplan-evo-realtime",
+	"upload_source_maps": true,
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_id": "03a7e5e2-6ef8-4ba5-b479-70e5f9456b7b",
+			"database_name": "easyconcrete"
+		}
+	],
+	"observability": {
+		"enabled": true
+	}
+}
