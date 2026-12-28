@@ -1,16 +1,15 @@
-{
-	"compatibility_date": "2025-10-08",
-	"main": "src/index.ts",
-	"name": "slabplan-evo-realtime",
-	"upload_source_maps": true,
-	"d1_databases": [
-		{
-			"binding": "DB",
-			"database_id": "03a7e5e2-6ef8-4ba5-b479-70e5f9456b7b",
-			"database_name": "easyconcrete"
-		}
-	],
-	"observability": {
-		"enabled": true
-	}
-}
+name = "slabplan-evo"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# the app: put index.html inside a folder called "public"
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+# paste the database_id printed by:  npx wrangler d1 create slabplan-db
+[[d1_databases]]
+binding = "DB"
+database_name = "slabplan-db"
+database_id = "REPLACE_WITH_YOUR_DATABASE_ID"
