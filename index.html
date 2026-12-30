@@ -6,6 +6,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='32' height='32' fill='%231d9bd8'/%3E%3Crect x='32' width='32' height='32' fill='%23e8312f'/%3E%3Crect y='32' width='32' height='32' fill='%23e2327c'/%3E%3Crect x='32' y='32' width='32' height='32' fill='%23f6b01e'/%3E%3C/svg%3E" />
   <title>SlabPlan EVO — Easy Concrete (Malindi Blocks &amp; Pavers Ltd)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <!-- Supabase client (pinned version) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -144,7 +146,7 @@
     #beamScheduleSheet .bs-grid th.bs-h1 { font-size:16px; padding:4px; }
     #beamScheduleSheet .bs-grid td.bs-code { font-weight:700; }
     #beamScheduleSheet .bs-grid .bs-gap { width:22px; padding:0; border-top:0; border-bottom:0; }
-    #beamScheduleSheet .bs-grid td.bs-blk { vertical-align:top; font-weight:700; font-size:13px; padding-top:6px; }
+    #beamScheduleSheet .bs-grid td.bs-blk { vertical-align:top; font-weight:400; font-size:12px; padding-top:4px; text-align:center; }
     #beamScheduleSheet .bs-grid tfoot td { font-weight:700; }
 
     /* ===== Terms & Conditions sheet ===== */
@@ -191,7 +193,7 @@
           <span class="hidden sm:inline text-slate-500 font-normal">|</span>
           <span class="hidden sm:inline text-xs font-bold tracking-wider text-orange-400 uppercase">Easy Concrete</span>
         </div>
-        <div class="text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">Malindi Blocks &amp; Pavers Ltd — Precast Slab Suite</div>
+        <div class="text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">Malindi Blocks &amp; Pavers — Precast Slab Suite</div>
       </div>
     </div>
 
@@ -417,7 +419,7 @@
               <div class="text-base font-extrabold tracking-tight text-slate-900 leading-none">
                 EASY <span class="text-orange-600">CONCRETE</span>
                 <span class="text-slate-400 font-normal mx-1">|</span>
-                <span class="text-xs font-bold text-slate-700">Malindi Blocks &amp; Pavers Ltd</span>
+                <span class="text-xs font-bold text-slate-700">Malindi Blocks &amp; Pavers</span>
               </div>
               <div class="text-[10px] text-slate-600 mt-0.5">P.O. Box 537, 80200, Malindi, Kenya &bull; Tel: 0737 366552 &bull; Precast Beam &amp; Block Slab Layout Drawing</div>
             </div>
@@ -580,7 +582,7 @@
 
             <!-- Right: Company Address -->
             <div class="sm:text-right text-[11px] leading-snug text-slate-800">
-              <div class="text-[11px] font-bold text-slate-900">Malindi Blocks &amp; Pavers Ltd</div>
+              <div class="text-[11px] font-bold text-slate-900">Malindi Blocks &amp; Pavers</div>
               <div>P.O. Box 537, 80200, Malindi, Kenya</div>
               <div>Mobile: <span class="font-mono-tech font-semibold">0737 366552</span></div>
               <div>Email: <span class="font-medium">akassamjee@gmail.com</span></div>
@@ -682,11 +684,11 @@
           </div>
 
           <!-- Transport & VAT Note Row -->
-          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] border border-slate-300 bg-slate-50 px-3 py-1.5 font-mono-tech">
-            <span>Transport (Optional): <strong id="qTransCostDisplay">KSH 0</strong></span>
-            <span>Sub Total: <strong id="qSubTotalDisplay">KSH 443,028</strong></span>
-            <span>VAT (16% Applicable): <strong id="qVatDisplay">KSH 70,884</strong></span>
-            <span>Incl. 16% VAT: <strong id="qInclVatDisplay" class="text-slate-900">KSH 513,912</strong></span>
+          <div class="space-y-1">
+            <div class="border-2 border-slate-900 bg-amber-50 px-3 py-2 flex items-center justify-between"><span class="font-extrabold text-slate-900">Transport (Optional)</span><span id="qTransCostDisplay" class="font-mono-tech font-black text-base text-orange-700">KSH 0</span></div>
+            <div class="border-2 border-slate-900 bg-amber-50 px-3 py-2 flex items-center justify-between"><span class="font-extrabold text-slate-900">Sub Total</span><span id="qSubTotalDisplay" class="font-mono-tech font-black text-base text-orange-700">KSH 0</span></div>
+            <div class="border-2 border-slate-900 bg-amber-50 px-3 py-2 flex items-center justify-between"><span class="font-extrabold text-slate-900">VAT (16% Applicable)</span><span id="qVatDisplay" class="font-mono-tech font-black text-base text-orange-700">KSH 0</span></div>
+            <div class="border-2 border-slate-900 bg-amber-50 px-3 py-2 flex items-center justify-between"><span class="font-extrabold text-slate-900">TOTAL INCL. 16% VAT</span><span id="qInclVatDisplay" class="font-mono-tech font-black text-base text-orange-700">KSH 0</span></div>
           </div>
 
           <!-- Bankers Section (3-Column Bordered Box Matching Excel) -->
@@ -743,7 +745,7 @@
                 <text x="84" y="82" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="25" fill="#2b2b2b" textLength="168" lengthAdjust="spacingAndGlyphs">CONCRETE</text>
               </svg></div>
             <div class="text-right text-[11px] leading-snug">
-              <div class="font-bold">Malindi Blocks &amp; Pavers Ltd</div>
+              <div class="font-bold">Malindi Blocks &amp; Pavers</div>
               <div>P.O. Box 537, 80200, Malindi, Kenya</div>
               <div>Mobile: 0737 366552</div>
               <div>Email: akassamjee@gmail.com</div>
@@ -766,7 +768,7 @@
           <div class="overflow-x-auto">
             <table class="bs-grid">
               <thead>
-                <tr><th colspan="3" class="bs-h1">BEAM SCHEDULE</th><th class="bs-gap"></th><th colspan="5" class="bs-h1">FILLER BLOCKS 450X200*150mm</th></tr>
+                <tr><th colspan="3" class="bs-h1">BEAM SCHEDULE</th><th class="bs-gap"></th><th colspan="5" class="bs-h1">FILLER BLOCKS</th></tr>
                 <tr><th>BEAM CODE</th><th>LENGTH</th><th>NO.</th><th class="bs-gap"></th><th colspan="5"></th></tr>
               </thead>
               <tbody id="beamScheduleBody"></tbody>
@@ -786,14 +788,14 @@
                 <text x="84" y="82" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="25" fill="#2b2b2b" textLength="168" lengthAdjust="spacingAndGlyphs">CONCRETE</text>
               </svg></div>
             <div class="text-right text-[11px] leading-snug">
-              <div class="font-bold">Malindi Blocks &amp; Pavers Ltd</div>
+              <div class="font-bold">Malindi Blocks &amp; Pavers</div>
               <div>P.O. Box 537, 80200, Malindi, Kenya</div>
               <div>Mobile: +254 737 366 552</div>
               <div>Email: akassamjee@gmail.com</div>
               <div>KRA PIN: P051762237F</div>
             </div>
           </div>
-          <div class="text-[10px] font-semibold text-center">A Division of Malindi Blocks &amp; Pavers Ltd</div>
+          <div class="text-[10px] font-semibold text-center">A Division of Malindi Blocks &amp; Pavers</div>
           <div id="termsBody">
 <p><strong>STANDARD TERMS AND CONDITIONS OF SALE, SUPPLY &amp; INSTALLATION</strong></p>
 <p><em>Precast T-Beam (Joist) &amp; Filler Block Suspended Floor Slab Systems | Effective Date: December 2026 | Version 1.0</em></p>
@@ -801,7 +803,7 @@
 
 <thead>
 <tr class="header">
-<th>These Standard Terms and Conditions govern all quotations, orders, design services, manufacturing, delivery, and installation of precast concrete T-beam (joist) and filler block flooring systems supplied by <strong>Malindi Blocks &amp; Pavers Ltd trading as Easy Concrete</strong> (hereinafter referred to as "the Company") to any purchaser or contractor ("the Client"). By issuing a purchase order, making a deposit payment, or signing a quotation, the Client agrees to be bound by these Terms and Conditions.</th>
+<th>These Standard Terms and Conditions govern all quotations, orders, design services, manufacturing, delivery, and installation of precast concrete T-beam (joist) and filler block flooring systems supplied by <strong>Malindi Blocks &amp; Pavers trading as Easy Concrete</strong> (hereinafter referred to as "the Company") to any purchaser or contractor ("the Client"). By issuing a purchase order, making a deposit payment, or signing a quotation, the Client agrees to be bound by these Terms and Conditions.</th>
 </tr>
 </thead>
 <tbody>
@@ -812,7 +814,7 @@
 <p><strong>1.2 Validity Period:</strong> Unless otherwise stated on the quotation, all quoted prices are valid for thirty (30) calendar days from the date of issue. Thereafter, prices are subject to review based on prevailing raw material, cement, steel, and haulage costs.</p>
 <p><strong>1.3 Value Added Tax (VAT):</strong> Unless explicitly stated as inclusive, all quoted prices exclude Value Added Tax (VAT), which shall be charged at the prevailing statutory rate in Kenya (currently 16%).</p>
 <p><strong>1.4 Specialist or Additional Items:</strong> Where specialist or additional structural features are required outside standard T-beam and filler block configurations, they shall be quoted and charged separately as extra-over items (see Table 1.1 below).</p>
-<p><strong>Table 1.1 — Indicative Extra-Over Items (Editable Rates)</strong></p>
+<p><strong>Table 1.1 — Indicative Extra-Over Items</strong></p>
 <table>
 
 <thead>
@@ -824,11 +826,11 @@
 <tbody>
 <tr class="odd">
 <td>Mild Steel Trimmers / Hangers (up to 1,000 mm)</td>
-<td><span contenteditable="true" class="tc-edit">KSh 1,500 per piece</span></td>
+<td>KSh 1,500 per piece</td>
 </tr>
 <tr class="even">
 <td>Rebates / Shelf Ends / Custom Notching</td>
-<td><span contenteditable="true" class="tc-edit">KSh 1,000 per beam end</span></td>
+<td>KSh 1,000 per beam end</td>
 </tr>
 <tr class="odd">
 <td>Cantilevered Beam Ends / Double or Treble Beam Combinations</td>
@@ -841,7 +843,7 @@
 <p><strong>2.2 Included Revisions:</strong> The quoted price includes one (1) set of minor revisions or amendments prior to final approval. Subsequent minor adjustments that do not alter beam lengths, quantities, or structural details may be incorporated without charge.</p>
 <p><strong>2.3 Chargeable Amendments:</strong> Significant design changes requested after the initial revision shall be charged at the Company's standard engineering rates (Table 2.1).</p>
 <p><strong>2.4 Production Freeze:</strong> Once the Client approves the final layout plan in writing, the order is released to production. From that point, no design amendments can be made without incurring additional material/rework charges and potential delivery delays.</p>
-<p><strong>Table 2.1 — Engineering &amp; Design Revision Rates (Editable Rates)</strong></p>
+<p><strong>Table 2.1 — Engineering &amp; Design Revision Rates</strong></p>
 <table>
 
 <thead>
@@ -853,27 +855,27 @@
 <tbody>
 <tr class="odd">
 <td>Structural Engineer</td>
-<td><span contenteditable="true" class="tc-edit">KSh 5,000</span></td>
+<td>KSh 5,000</td>
 </tr>
 <tr class="even">
 <td>Design Team Leader / Principal Designer</td>
-<td><span contenteditable="true" class="tc-edit">KSh 3,500</span></td>
+<td>KSh 3,500</td>
 </tr>
 <tr class="odd">
 <td>Senior Designer</td>
-<td><span contenteditable="true" class="tc-edit">KSh 2,500</span></td>
+<td>KSh 2,500</td>
 </tr>
 <tr class="even">
 <td>Designer / Estimator</td>
-<td><span contenteditable="true" class="tc-edit">KSh 1,500</span></td>
+<td>KSh 1,500</td>
 </tr>
 </tbody>
 </table>
 <p><strong>3. PAYMENT TERMS, RETENTION &amp; BANKING DETAILS</strong></p>
 <p><strong>3.1 Standard Payment Terms:</strong> Unless expressly agreed otherwise in writing, payment shall be 75% advance deposit upon order confirmation to initiate design and manufacturing, and the remaining 25% balance per floor payable prior to dispatch and delivery of materials.</p>
 <p><strong>3.2 Credit &amp; Pro-Forma Basis:</strong> Orders for non-account holders and new clients are strictly on a pro-forma basis; cleared funds must reflect in the Company's bank account prior to manufacture or dispatch.</p>
-<p><strong>3.3 No Retention:</strong> Malindi Blocks &amp; Pavers Ltd (Easy Concrete) does not subscribe to or accept retention deductions on supply or installation invoices. Where required by contract, the Company may consider providing a written warranty or letter of indemnity.</p>
-<p><strong>3.4 Retention of Title:</strong> Legal and beneficial ownership of all supplied T-beams, filler blocks, and accessories remains vested in Malindi Blocks &amp; Pavers Ltd until full and final payment has been received in cleared funds, notwithstanding delivery to site.</p>
+<p><strong>3.3 No Retention:</strong> Malindi Blocks &amp; Pavers (Easy Concrete) does not subscribe to or accept retention deductions on supply or installation invoices. Where required by contract, the Company may consider providing a written warranty or letter of indemnity.</p>
+<p><strong>3.4 Retention of Title:</strong> Legal and beneficial ownership of all supplied T-beams, filler blocks, and accessories remains vested in Malindi Blocks &amp; Pavers until full and final payment has been received in cleared funds, notwithstanding delivery to site.</p>
 <p><strong>Official Company Bank Accounts (All payments must be made to):</strong></p>
 <table>
 
@@ -904,8 +906,8 @@ KRA PIN: P051762237F</td>
 <p><strong>5.1 Lead Time:</strong> From written approval of the final layout drawings and receipt of the 75% advance deposit, standard lead time for manufacture and delivery is 2–4 weeks, subject to order volume and seasonal fluctuations. Urgent schedules may be accommodated upon consultation.</p>
 <p><strong>5.2 All-Weather Site Access:</strong> The Client confirms that clear, firm, all-weather site access and hardstanding suitable for heavy delivery vehicles (rigid lorries, articulated trailers, or crane-mounted trucks) is available up to the offloading point. Any access restrictions, narrow gates, soft ground, or overhead power lines must be disclosed in writing prior to loading.</p>
 <p><strong>5.3 Offloading &amp; Transport:</strong> Transport is optional and quoted separately unless stated otherwise. Deliveries are made without pallets unless requested at extra cost. The Client must provide adequate labour/equipment for offloading non-crane deliveries.</p>
-<p><strong>5.4 Unloading Time &amp; Demurrage:</strong> Clients are allowed 45 minutes for unloading rigid vehicles and 1.5 hours for articulated vehicles. If the Company's vehicle is detained on site beyond these periods for reasons outside the Company's control, a waiting/demurrage charge of KSh <span contenteditable="true" class="tc-edit">3,500</span> per hour (or part thereof) shall apply.</p>
-<p><strong>5.5 Banksman &amp; Access Damage:</strong> The Client must provide a competent banksman to direct vehicles safely onto and off the site. Malindi Blocks &amp; Pavers Ltd accepts no liability for damage to driveways, kerbs, paving, verges, gates, fences, or underground utilities caused while accessing the site on the Client's instructions. The driver's discretion on safety prevails at all times.</p>
+<p><strong>5.4 Unloading Time &amp; Demurrage:</strong> Clients are allowed 45 minutes for unloading rigid vehicles and 1.5 hours for articulated vehicles. If the Company's vehicle is detained on site beyond these periods for reasons outside the Company's control, a waiting/demurrage charge of KSh 3,500 per hour (or part thereof) shall apply.</p>
+<p><strong>5.5 Banksman &amp; Access Damage:</strong> The Client must provide a competent banksman to direct vehicles safely onto and off the site. Malindi Blocks &amp; Pavers accepts no liability for damage to driveways, kerbs, paving, verges, gates, fences, or underground utilities caused while accessing the site on the Client's instructions. The driver's discretion on safety prevails at all times.</p>
 <p><strong>5.6 Abortive Delivery &amp; Cancellations:</strong> At least two (2) working days' written notice (excluding weekends and public holidays) is required to cancel or postpone a scheduled delivery. Failure to give adequate notice, or inability to deliver due to poor site access, will result in abortive haulage and labour charges being billed to the Client.</p>
 <p><strong>5.7 Inspection on Delivery:</strong> The Client or their representative must inspect all T-beams and filler blocks upon delivery and note any visible defects or shortages on the delivery note prior to signing.</p>
 <p><strong>6. CLIENT RESPONSIBILITIES &amp; STANDARD EXCLUSIONS</strong></p>
@@ -924,13 +926,13 @@ KRA PIN: P051762237F</td>
 <p><strong>7.2 Stacking &amp; Bearers:</strong> All precast concrete products must be stored on firm, level ground using timber bearers placed directly near the ends of the units. Bearers must be stacked vertically in line with those in the layer below to prevent bending, twisting, or cracking.</p>
 <p><strong>8. WARRANTY, LIMITATION OF LIABILITY &amp; FORCE MAJEURE</strong></p>
 <p><strong>8.1 Product Quality Warranty:</strong> The Company warrants that all T-beams and filler blocks are manufactured free from material defects and conform to the agreed design specifications and relevant structural standards. Liability for defective goods is strictly limited to the repair or replacement of the defective units, or refund of their purchase price.</p>
-<p><strong>8.2 Consequential Loss:</strong> Malindi Blocks &amp; Pavers Ltd shall not be liable for any indirect, incidental, or consequential losses, including site delays, loss of profit, or standby charges arising from installation schedules or late deliveries caused by third-party delays.</p>
+<p><strong>8.2 Consequential Loss:</strong> Malindi Blocks &amp; Pavers shall not be liable for any indirect, incidental, or consequential losses, including site delays, loss of profit, or standby charges arising from installation schedules or late deliveries caused by third-party delays.</p>
 <p><strong>8.3 Force Majeure:</strong> The Company shall not be liable for any failure or delay in performance caused by events beyond its reasonable control, including extreme weather, floods, strikes, power outages, raw material shortages, civil unrest, or government directives.</p>
 <p><strong>9. GOVERNING LAW, DISPUTE RESOLUTION &amp; ACCEPTANCE</strong></p>
 <p><strong>9.1 Governing Law:</strong> These Terms and Conditions shall be governed by and construed in accordance with the Laws of the Republic of Kenya.</p>
 <p><strong>9.2 Dispute Resolution:</strong> Any dispute arising out of or in connection with this agreement shall first be resolved amicably between the parties within fourteen (14) days. Failing amicable settlement, the dispute shall be referred to mediation or arbitration in accordance with the Arbitration Act of Kenya.</p>
 <p><strong>CLIENT ACCEPTANCE &amp; AUTHORISATION</strong></p>
-<p>I / We confirm that I / we have read, understood, and accepted the above Standard Terms and Conditions of Sale, Supply &amp; Installation issued by Malindi Blocks &amp; Pavers Ltd (Easy Concrete).</p>
+<p>I / We confirm that I / we have read, understood, and accepted the above Standard Terms and Conditions of Sale, Supply &amp; Installation issued by Malindi Blocks &amp; Pavers (Easy Concrete).</p>
 <table>
 
 <thead>
@@ -1045,6 +1047,24 @@ KRA PIN: P051762237F</td>
 
   </main>
 
+  <script>
+    // Connect SlabPlan EVO to Supabase
+    const SUPABASE_URL = 'https://xttsbqgtyxraaukqrwgt.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_TM1WR57-hd6CZcoSwkoT7Q_2FX-eWg-';
+    // the app keeps working if the library cannot load (offline)
+    const db = (window.supabase && window.supabase.createClient) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
+
+    // Verify connection on page load
+    async function testSupabaseConnection() {
+      if (!db) { console.warn('Supabase library did not load (offline?). SlabPlan EVO is running without it.'); return; }
+      try {
+        const { data, error } = await db.from('yard_stock').select('*');
+        if (error) { console.error('❌ Supabase error:', error.message); }
+        else { console.log('✅ Connected to Supabase! Live yard stock:', data); }
+      } catch (e) { console.error('❌ Supabase connection failed:', e.message || e); }
+    }
+    testSupabaseConnection();
+  </script>
   <script>
     // =========================================================================
     // EXACT DATA: Malindi Blocks & Pavers Design.xlsx & Stock (19 Dec 2026)
@@ -1179,7 +1199,67 @@ KRA PIN: P051762237F</td>
       return { code: `TB${num}`, lenMm: num * 100 };
     }
 
+    // ===== Irregular (polyline) slabs: every beam row is cut to the outline =====
+    function polyPath(pts, toX, toY) { return pts.map((p, i) => `${i ? 'L' : 'M'}${toX(p.x).toFixed(1)} ${toY(p.y).toFixed(1)}`).join(' ') + ' Z'; }
+    function polyBox(pts) { const xs = pts.map(p => p.x), ys = pts.map(p => p.y), x = Math.min(...xs), y = Math.min(...ys); return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y }; }
+    function polyArea(pts) { let a = 0; for (let i = 0; i < pts.length; i++) { const p = pts[i], q = pts[(i + 1) % pts.length]; a += p.x * q.y - q.x * p.y; } return Math.abs(a) / 2; }
+    function polyChords(bay) {
+      const arr = ARRANGEMENTS[bay.arrangement] || ARRANGEMENTS.S400, horiz = bay.orient !== 'V';
+      const P = bay.pts.map(p => horiz ? { a: p.x, b: p.y } : { a: p.y, b: p.x });
+      const bmin = Math.min(...P.map(q => q.b)), ext = Math.max(...P.map(q => q.b)) - bmin, numRows = Math.max(1, Math.round(ext / 1000 / arr.ccM)), rows = [];
+      for (let i = 0; i < numRows; i++) {
+        const p = bmin + (i + 0.5) * ext / numRows, xs = [];
+        for (let k = 0; k < P.length; k++) { const u = P[k], v = P[(k + 1) % P.length]; if (u.b === v.b) continue; if (p >= Math.min(u.b, v.b) && p < Math.max(u.b, v.b)) xs.push(u.a + (p - u.b) * (v.a - u.a) / (v.b - u.b)); }
+        xs.sort((m, n) => m - n); const segs = [];
+        for (let k = 0; k + 1 < xs.length; k += 2) if (xs[k + 1] - xs[k] >= 600) segs.push({ a0: xs[k], a1: xs[k + 1], len: xs[k + 1] - xs[k] });
+        rows.push({ p, segs });
+      }
+      return { rows, numRows, ext, arr, horiz };
+    }
+    function calcPolyBay(bay) {
+      const { rows, numRows, ext, arr, horiz } = polyChords(bay), table = MAX_SPAN_TABLES[arr.tableKey] || MAX_SPAN_TABLES.S400;
+      const maxSpan = (table[arr.mode] && table[arr.mode][bay.liveLoad]) || 4.3, parts = new Map(), segs = [], rowCounts = [];
+      let totalBeams = 0, longest = null, bl450 = 0, bl300 = 0, beamLenM = 0, cutRows = 0;
+      const part = code => { let q = parts.get(code); if (!q) { q = { code, lenMm: parseInt(code.slice(2), 10) * 100, pcs: 0, rows: 0, sp450: 0, sp300: 0, bl450: 0, bl300: 0 }; parts.set(code, q); } return q; };
+      const typeOf = j => arr.blockType === 'BL-450' ? 450 : arr.blockType === 'BL-300' ? 300 : (j % 2 === 0 ? 450 : 300);
+      rows.forEach((r, i) => {
+        const o = bay.rowOverrides && bay.rowOverrides[i], n = r.segs.length ? (o === 1 || o === 2 ? o : arr.beamsPerRow) : 0; rowCounts.push(n); if (!r.segs.length) cutRows++;
+        r.segs.forEach(sg => {
+          const tb = resolveTBCode({ clearSpanMm: sg.len, bearingMm: bay.bearingMm }); sg.code = tb.code; const q = part(tb.code); q.pcs += n; q.rows += 1; if (typeOf(i) === 450) q.sp450++; else q.sp300++;
+          totalBeams += n; beamLenM += tb.lenMm / 1000 * n;
+          segs.push(horiz ? { x0: sg.a0, y0: r.p, x1: sg.a1, y1: r.p, n, code: tb.code } : { x0: r.p, y0: sg.a0, x1: r.p, y1: sg.a1, n, code: tb.code });
+          if (!longest || sg.len > longest.len) longest = { ...sg, p: r.p, lenMm: tb.lenMm };
+        });
+      });
+      // blocks fill the space between neighbouring rows wherever their beam spans overlap (200 mm blocks along the span)
+      for (let j = 0; j + 1 < rows.length; j++) rows[j].segs.forEach(sa => rows[j + 1].segs.forEach(sb => {
+        const ov = Math.min(sa.a1, sb.a1) - Math.max(sa.a0, sb.a0); if (ov <= 0) return; const n = Math.ceil(ov / 200);
+        if (typeOf(j) === 450) { bl450 += n; part(sa.code).bl450 += n; } else { bl300 += n; part(sa.code).bl300 += n; } }));
+      const area = Math.max(0.1, polyArea(bay.pts) / 1e6), Lmax = longest ? longest.len : 0, spanM = Lmax / 1000;
+      const tb = longest ? { code: longest.code, lenMm: longest.lenMm } : resolveTBCode({ clearSpanMm: 1000, bearingMm: bay.bearingMm });
+      bay.clearSpanMm = Math.max(800, Math.round(Lmax)); bay.bayWidthMm = Math.max(1000, Math.round(ext));
+      const ldBeams = beamLenM * PRICING.beamTonsPerM * 9.81 / area, ldBlocks = (bl450 * PRICING.bl450Tons + bl300 * PRICING.bl300Tons) * 9.81 / area;
+      return { arr, tb, spanM, widthM: ext / 1000, ccMm: Math.round(arr.ccM * 1000), maxSpan, pass: spanM <= maxSpan, util: spanM / maxSpan * 100, numRows, numBlockBays: Math.max(0, numRows - 1), rowCounts, totalBeams, bl450, bl300, ldBeams, ldBlocks, ldTotalGk: ldBeams + ldBlocks + 1.8 + 0.36,
+        poly: true, parts: [...parts.values()], segs, area, cutRows, labelPt: longest ? (horiz ? { x: (longest.a0 + longest.a1) / 2, y: longest.p } : { x: longest.p, y: (longest.a0 + longest.a1) / 2 }) : null };
+    }
     function calculateBay(bay) {
+      if (bay.pts && bay.pts.length >= 3) { const b = polyBox(bay.pts); bay.x = b.x; bay.y = b.y; bay.w = b.w; bay.h = b.h; if (bay.type !== 'void') return calcPolyBay(bay); }
+      return calculateRectBay(bay);
+    }
+    function polyBaySvg(bay, idx, toX, toY) {
+      const c = calculateBay(bay), sel = bay.id === state.activeBayId, d = polyPath(bay.pts, toX, toY);
+      let o = `<g class="floor-bay-hit cursor-pointer" data-id="${bay.id}"><path d="${d}" fill="${bay.type === 'void' ? '#f8fafc' : (sel ? '#fef3c7' : '#ffffff')}" stroke="${sel ? '#ea580c' : '#0f172a'}" stroke-width="${sel ? 2.4 : 1.5}" stroke-linejoin="round"/>`;
+      if (bay.type === 'void') { const b = polyBox(bay.pts); o += `<text x="${toX(b.x + b.w / 2)}" y="${toY(b.y + b.h / 2) + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#475569" font-family="JetBrains Mono">VOID</text>`; }
+      else {
+        c.segs.forEach(sg => { const dbl = sg.n === 2, col = dbl ? '#ea580c' : '#0f172a', hz = sg.y0 === sg.y1;
+          (dbl ? [-1.8, 1.8] : [0]).forEach(f => { o += `<line x1="${toX(sg.x0) + (hz ? 0 : f)}" y1="${toY(sg.y0) + (hz ? f : 0)}" x2="${toX(sg.x1) + (hz ? 0 : f)}" y2="${toY(sg.y1) + (hz ? f : 0)}" stroke="${col}" stroke-width="${dbl ? 1.25 : 1.1}"/>`; }); });
+        if (c.labelPt) { const t = `B${idx + 1} · ${c.tb.code}${c.parts.length > 1 ? '+' : ''}`, w = Math.max(54, t.length * 6.2 + 12); o += `<rect x="${toX(c.labelPt.x) - w / 2}" y="${toY(c.labelPt.y) - 10}" width="${w}" height="20" rx="4" fill="${sel ? '#ea580c' : '#0f172a'}" opacity="0.88"/><text x="${toX(c.labelPt.x)}" y="${toY(c.labelPt.y) + 3.5}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff" font-family="JetBrains Mono">${t}</text>`; }
+      }
+      if (sel) bay.pts.forEach((p, i) => { o += `<circle class="poly-vh" data-vi="${i}" cx="${toX(p.x)}" cy="${toY(p.y)}" r="6" fill="#ea580c" stroke="#fff" stroke-width="1.5" style="cursor:move"/>`; });
+      return o + '</g>';
+    }
+
+    function calculateRectBay(bay) {
       const arr = ARRANGEMENTS[bay.arrangement] || ARRANGEMENTS.S400;
       const tb = resolveTBCode(bay);
       const spanM = bay.clearSpanMm / 1000;
@@ -1242,12 +1322,12 @@ KRA PIN: P051762237F</td>
       state.bays.forEach(bay => {
         if (bay.type === 'void') return;
         const c = calculateBay(bay);
-        const existing = beamMap.get(c.tb.code) || { code: c.tb.code, lenMm: c.tb.lenMm, pcs: 0, rows: 0, bl450: 0, bl300: 0 };
-        existing.pcs += c.totalBeams;
-        existing.rows += c.numRows; // one filler space per beam row (a doubled pair is one row)
-        existing.bl450 += c.bl450;
-        existing.bl300 += c.bl300;
-        beamMap.set(c.tb.code, existing);
+        const parts = c.parts || [{ code: c.tb.code, lenMm: c.tb.lenMm, pcs: c.totalBeams, rows: c.numRows, bl450: c.bl450, bl300: c.bl300,
+          sp450: c.arr.blockType === 'MIX' ? Math.ceil(c.numRows / 2) : (c.arr.blockType === 'BL-300' ? 0 : c.numRows), sp300: c.arr.blockType === 'MIX' ? Math.floor(c.numRows / 2) : (c.arr.blockType === 'BL-300' ? c.numRows : 0) }];
+        parts.forEach(q => {
+          const e = beamMap.get(q.code) || { code: q.code, lenMm: q.lenMm, pcs: 0, rows: 0, sp450: 0, sp300: 0, bl450: 0, bl300: 0 };
+          e.pcs += q.pcs; e.rows += q.rows; e.sp450 += q.sp450; e.sp300 += q.sp300; e.bl450 += q.bl450; e.bl300 += q.bl300; beamMap.set(q.code, e);
+        });
         totalBl450 += c.bl450;
         totalBl300 += c.bl300;
       });
@@ -1308,7 +1388,7 @@ KRA PIN: P051762237F</td>
     }
 
     function renderCanvas() {
-      if (state.viewMode === 'single') {
+      if (state.viewMode === 'single' && !(getActiveBay() && getActiveBay().pts)) {
         renderSingleBayCanvas();
       } else {
         renderFullFloorCanvas();
@@ -1342,12 +1422,13 @@ KRA PIN: P051762237F</td>
       const padL = 95, padR = 95, padT = 85, padB = 95;
       const spanX = Math.max(1, maxX - minX);
       const spanY = Math.max(1, maxY - minY);
-      const scale = Math.min((vbW - padL - padR) / spanX, (vbH - padT - padB) / spanY);
+      const scale = Math.min((vbW - padL - padR) / spanX, (vbH - padT - padB) / spanY) * (window.__polyDraft ? 0.6 : 1);
       const originX = padL + (vbW - padL - padR - spanX * scale) / 2;
       const originY = vbH - padB - (vbH - padT - padB - spanY * scale) / 2;
 
       const toX = mm => originX + (mm - minX) * scale;
       const toY = mm => originY - (mm - minY) * scale;
+      window.__planView = { originX, originY, scale, minX, minY };
 
       let out = `<defs>
         <pattern id="floorWallHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -1359,6 +1440,7 @@ KRA PIN: P051762237F</td>
 
       // Pass 1: Draw continuous hatched masonry wall footprint around every bay so adjacent bays merge seamlessly
       state.bays.forEach(bay => {
+        if (bay.pts) { const d = polyPath(bay.pts, toX, toY); out += `<path d="${d}" fill="none" stroke="url(#floorWallHatch)" stroke-width="${Math.max(6, wall * 2 * scale)}" stroke-linejoin="miter"/><path d="${d}" fill="none" stroke="#334155" stroke-width="1"/>`; return; }
         const wx = toX(bay.x - wall);
         const wy = toY(bay.y + bay.h + wall);
         const ww = Math.max(6, (bay.w + wall * 2) * scale);
@@ -1368,6 +1450,7 @@ KRA PIN: P051762237F</td>
 
       // Pass 2: Draw each bay interior, beams, and centered bay label on top of the merged walls
       state.bays.forEach((bay, idx) => {
+        if (bay.pts) { out += polyBaySvg(bay, idx, toX, toY); return; }
         const px = toX(bay.x);
         const py = toY(bay.y + bay.h);
         const pw = Math.max(4, bay.w * scale);
@@ -1443,6 +1526,7 @@ KRA PIN: P051762237F</td>
         <text x="${dimX + 14}" y="${(oyTop + oyBot) / 2}" text-anchor="middle" stroke="none" transform="rotate(90 ${dimX + 14} ${(oyTop + oyBot) / 2})">${totalH.toLocaleString()} mm</text>
       </g>`;
 
+      out += window.__polyDraftSvg ? window.__polyDraftSvg(toX, toY) : '';
       svg.innerHTML = out;
       svg.querySelectorAll('.floor-bay-hit').forEach(el => {
         el.onclick = () => {
@@ -1650,9 +1734,9 @@ KRA PIN: P051762237F</td>
               totalLen,
               tons,
               beamCost,
-              bl450Spaces: r.rows,
+              bl450Spaces: r.sp450,
               bl450Pcs,
-              bl300Spaces: bl300Pcs > 0 ? r.rows : 0,
+              bl300Spaces: r.sp300,
               bl300Pcs,
               blockTons,
               blockCost,
@@ -1732,7 +1816,7 @@ KRA PIN: P051762237F</td>
 
       {
         const nRows = Math.max(13, bsRowsHtml.length);
-        const blkTxt = `<div style="font-size:18px">${sumBl450.toLocaleString()}</div>` + (sumBl300 > 0 ? `<div style="font-size:11px;font-weight:600;margin-top:6px">300X200*150mm: ${sumBl300.toLocaleString()}</div>` : '');
+        const blkTxt = `<div style="padding:2px 0">Total blocks: <b>${(sumBl450 + sumBl300).toLocaleString()}</b></div>` + (sumBl450 > 0 ? `<div style="padding:2px 0">450X200*150mm: ${sumBl450.toLocaleString()}</div>` : '') + (sumBl300 > 0 ? `<div style="padding:2px 0">300X200*150mm: ${sumBl300.toLocaleString()}</div>` : '');
         let h = '';
         for (let i = 0; i < nRows; i++) {
           const left = bsRowsHtml[i] || '<td>&nbsp;</td><td></td><td></td><td class="bs-gap"></td>';
@@ -1741,7 +1825,7 @@ KRA PIN: P051762237F</td>
         bsBody.innerHTML = h;
         document.getElementById('beamScheduleFoot').innerHTML = `
           <tr><td>TOTAL</td><td></td><td>${sumPcs}</td><td class="bs-gap"></td><td colspan="5"></td></tr>
-          <tr><td>TONNAGE</td><td></td><td>${Math.round(sumBeamTons)}</td><td class="bs-gap"></td><td colspan="5" style="text-align:left">Filler blocks: ${sumBlkTons.toFixed(1)} t</td></tr>`;
+          <tr><td>TONNAGE</td><td></td><td>${Math.round(sumBeamTons)}</td><td class="bs-gap"></td><td colspan="5" style="text-align:center">Filler blocks: ${sumBlkTons.toFixed(1)} t</td></tr>`;
       }
 
       document.getElementById('qSumBlocks').textContent = totalBlocks.toLocaleString();
@@ -1838,7 +1922,7 @@ KRA PIN: P051762237F</td>
     }
 
     // Populate print-only title block & compact bay schedule, then trigger A4 landscape print
-    function printBayLayout() {
+    function printBayLayoutClassic() {
       const cust = document.getElementById('custName').value || 'Client';
       const loc = document.getElementById('custLocation').value || '';
       const jobRef = document.getElementById('jobRef').value || '';
@@ -1889,6 +1973,36 @@ KRA PIN: P051762237F</td>
       setTimeout(() => {
         document.body.classList.remove('printing-layout');
       }, 1500);
+    }
+
+    // Print Layout: one A4 landscape sheet (logo header, plan, beam schedule) shown in the document viewer,
+    // so it also works where the browser blocks window.print() (use Download there).
+    function printBayLayout() {
+      const H = window.__docHelpers, sv = document.getElementById('slabCanvas');
+      if (!H || !sv) return printBayLayoutClassic();
+      const v = id => H.esc((document.getElementById(id) || {}).value || '');
+      const isFull = state.viewMode === 'full', list = isFull ? state.bays : [getActiveBay()];
+      let tb = 0, tbl = 0, tt = 0;
+      const rows = list.map(b => {
+        if (b.type === 'void') return `<tr><td>${H.esc(b.name)}</td><td class="r">${b.clearSpanMm} × ${b.bayWidthMm}</td><td class="c">VOID</td><td class="r">—</td><td class="r">—</td></tr>`;
+        const c = calculateBay(b), bl = c.bl450 + c.bl300; tb += c.totalBeams; tbl += bl; tt += (c.tb.lenMm / 1000) * c.totalBeams * PRICING.beamTonsPerM + c.bl450 * PRICING.bl450Tons + c.bl300 * PRICING.bl300Tons;
+        return `<tr><td>${H.esc(b.name)}</td><td class="r">${b.clearSpanMm} × ${b.bayWidthMm}</td><td class="c"><b>${c.tb.code}</b></td><td class="r">${c.totalBeams}</td><td class="r">${bl.toLocaleString()}</td></tr>`;
+      }).join('');
+      // the plan exactly as drawn, without the on-screen selection highlight
+      const plan = sv.innerHTML.replace(/fill="#fef3c7"/g, 'fill="#ffffff"').replace('stroke="#ea580c" stroke-width="2.4"', 'stroke="#0f172a" stroke-width="1.5"').replace('fill="#ea580c" opacity="0.88"', 'fill="#0f172a" opacity="0.88"');
+      const logo = document.querySelector('#quoteSheetContainer svg[aria-label="Easy Concrete"]'), logoHtml = logo ? logo.outerHTML.replace(/class="[^"]*"/, 'width="118" height="64"') : '';
+      const fs = list.length > 24 ? 7.5 : list.length > 14 ? 8.5 : 10;
+      const html = `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10mm">
+          <div>${logoHtml}</div><div style="text-align:center;flex:1"><div style="font-size:17px;font-weight:800;text-decoration:underline;margin-top:4px">Floor Layout Plan</div><div style="font-size:11px;margin-top:3px">${isFull ? 'Full floor plan' : 'Selected bay: ' + H.esc(getActiveBay().name)} • dimensions in mm</div></div>
+          <table style="width:92mm;font-size:10px"><tr><th style="width:20mm">Client</th><td>${v('custName')}</td></tr><tr><th>Site</th><td>${v('custLocation')}</td></tr><tr><th>Job Ref</th><td><b>${v('jobRef')}</b></td></tr><tr><th>Date</th><td>${v('quoteDate')}</td></tr></table></div>
+        <div style="display:flex;gap:6mm;margin-top:3mm;height:147mm">
+          <div style="flex:1;border:1px solid #94a3b8;min-width:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="${sv.getAttribute('viewBox') || '0 0 1100 900'}" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block" font-family="Consolas, Menlo, monospace">${plan}</svg></div>
+          <div style="width:82mm;flex:none;overflow:hidden"><div style="font-weight:800;font-size:11px;margin-bottom:3px">Beam &amp; block schedule${isFull ? '' : ' (selected bay)'}</div>
+            <table style="font-size:${fs}px"><tr><th>Bay</th><th class="r">Span × width</th><th class="c">Beam</th><th class="r">Beams</th><th class="r">Blocks</th></tr>${rows}<tr style="background:#f1f5f9;font-weight:700"><td colspan="3" class="r">Total</td><td class="r">${tb}</td><td class="r">${tbl.toLocaleString()}</td></tr></table>
+            <div style="font-size:10px;margin-top:5px">Estimated weight <b>${tt.toFixed(1)} t</b></div>
+            <div style="font-size:9px;color:#475569;margin-top:6px">Orange beam lines are doubled beams. Beam length = clear span + bearings. Verify the layout and spans with your engineer before ordering.</div></div></div>
+        <div class="ft">Easy Concrete — Malindi Blocks &amp; Pavers • Generated by SlabPlan EVO • Layout for quotation and ordering, not a structural certificate.</div>`;
+      H.showCustom([{ size: 'a4l', html }], 'Floor layout plan', 'layout-plan');
     }
 
     // =========================================================================
@@ -1972,7 +2086,10 @@ KRA PIN: P051762237F</td>
       const bind = (id, key, parse = v => v, reset = false) => {
         document.getElementById(id).addEventListener('input', e => {
           const bay = getActiveBay();
+          if (bay.pts && (key === 'clearSpanMm' || key === 'bayWidthMm')) return;   // taken from the outline
+          const before = bay[key];
           bay[key] = parse(e.target.value);
+          if (bay.pts && (key === 'x' || key === 'y')) { const d = bay[key] - before; bay.pts = bay.pts.map(p => key === 'x' ? { x: p.x + d, y: p.y } : { x: p.x, y: p.y + d }); }
           if (key === 'clearSpanMm' || key === 'bearingMm') bay.fixedTB = '';
           if (key === 'clearSpanMm' || key === 'bayWidthMm' || key === 'orient') {
             bay.w = bay.orient === 'H' ? bay.clearSpanMm : bay.bayWidthMm;
@@ -2130,7 +2247,7 @@ KRA PIN: P051762237F</td>
         const copy = JSON.parse(JSON.stringify(b));
         copy.id = 'bay-' + Date.now();
         copy.name = b.name + ' copy';
-        copy.x = b.x + b.w + state.wallMm;
+        const dx = b.w + state.wallMm; copy.x = b.x + dx; if (copy.pts) copy.pts = copy.pts.map(p => ({ x: p.x + dx, y: p.y }));
         state.bays.push(copy); state.activeBayId = copy.id;
         syncInputs(); renderAll(); toast('Bay duplicated');
       }
@@ -2149,7 +2266,7 @@ KRA PIN: P051762237F</td>
           `Client: ${v('custName')} (${v('custLocation')})\nDate: ${v('quoteDate')}\n\n` +
           `Filler blocks: ${g('qSumBlocks')}\nTonnage: ${g('qSumTonnage')} t\n` +
           `Sub total: ${g('qSubTotalDisplay')}\nVAT 16%: ${g('qVatDisplay')}\n*Total incl. VAT: ${g('qInclVatDisplay')}*\n\n` +
-          `Malindi Blocks & Pavers Ltd. Valid 30 days.`;
+          `Malindi Blocks & Pavers. Valid 30 days.`;
         const phone = v('custContact').replace(/\D/g, '').replace(/^0/, '254');
         window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
       }
@@ -2189,10 +2306,10 @@ KRA PIN: P051762237F</td>
         else if (k === 'delete') { document.getElementById('deleteBayBtn').click(); }
         else if (k.startsWith('arrow')) {
           e.preventDefault();
-          const b = getActiveBay(), step = e.shiftKey ? 100 : 10;
+          const b = getActiveBay(), step = e.shiftKey ? 100 : 10, ox = b.x, oy = b.y;
           if (k === 'arrowleft') b.x -= step; if (k === 'arrowright') b.x += step;
           if (k === 'arrowup') b.y -= step; if (k === 'arrowdown') b.y += step;
-          b.x = Math.max(0, b.x); b.y = Math.max(0, b.y);
+          b.x = Math.max(0, b.x); b.y = Math.max(0, b.y); if (b.pts) { const dx = b.x - ox, dy = b.y - oy; b.pts = b.pts.map(p => ({ x: p.x + dx, y: p.y + dy })); }
           syncInputs(); renderAll();
         }
       });
@@ -2349,13 +2466,22 @@ KRA PIN: P051762237F</td>
           return `<g stroke="${G}" stroke-width="1" fill="${G}" font-size="13">${`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`}${ticks}${tx}</g>`;
         };
         let n = 0; const sched = [];
+        const pd = pts => pts.map((p, i) => `${i ? 'L' : 'M'}${X(p.x).toFixed(1)} ${Y(p.y).toFixed(1)}`).join(' ') + ' Z';
         bays.forEach(({ b, c }) => {
-          const x = X(b.x), y = Y(b.y + b.h), w = b.w * k, h = b.h * k;   // y = top edge of the bay on the sheet
+          const x = X(b.x), y = Y(b.y + b.h), w = b.w * k, h = b.h * k;
+          if (b.pts && b.type === 'void') { const bb = polyBox(b.pts); o += `<path d="${pd(b.pts)}" fill="#f3f4f6" stroke="#888" stroke-dasharray="6 4"/><text x="${X(bb.x + bb.w / 2)}" y="${Y(bb.y + bb.h / 2)}" text-anchor="middle" font-size="14" fill="#666">VOID</text>`; return; }   // y = top edge of the bay on the sheet
           if (b.type === 'void') {
             o += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#f3f4f6" stroke="#888" stroke-dasharray="6 4"/><text x="${x + w / 2}" y="${y + h / 2}" text-anchor="middle" font-size="14" fill="#666">VOID${b.name ? ' – ' + esc(b.name) : ''}</text>`;
             return;
           }
           n++;
+          if (c.poly) {
+            o += `<path d="${pd(b.pts)}" fill="none" stroke="#d40000" stroke-width="2.2" stroke-linejoin="round"/>`;
+            c.segs.forEach(sg => { const hz = sg.y0 === sg.y1; (sg.n === 2 ? [-2.5, 2.5] : [0]).forEach(f => { o += `<line x1="${X(sg.x0) + (hz ? 0 : f)}" y1="${Y(sg.y0) + (hz ? f : 0)}" x2="${X(sg.x1) + (hz ? 0 : f)}" y2="${Y(sg.y1) + (hz ? f : 0)}" stroke="#111" stroke-width="1.3"/>`; }); });
+            if (c.labelPt) o += `<text x="${X(c.labelPt.x)}" y="${Y(c.labelPt.y) - 6}" text-anchor="middle" font-size="26" font-weight="700" text-decoration="underline" paint-order="stroke" stroke="#fff" stroke-width="5">${n}</text><text x="${X(c.labelPt.x)}" y="${Y(c.labelPt.y) + 14}" text-anchor="middle" font-size="12" fill="${G}" paint-order="stroke" stroke="#fff" stroke-width="4">${c.parts.length > 1 ? 'longest ' : ''}${Math.round(c.spanM * 1000)}</text>`;
+            sched.push({ n, qty: c.totalBeams, code: c.tb.code + (c.parts.length > 1 ? '+' : ''), len: c.parts.length > 1 ? 'varies' : c.tb.lenMm, ok: c.pass, area: c.area, c });
+            return;
+          }
           const horiz = b.orient !== 'V';
           o += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#d40000" stroke-width="2.2"/><rect x="${x + 4}" y="${y + 4}" width="${w - 8}" height="${h - 8}" fill="none" stroke="#d40000" stroke-width="1"/>`;
           c.rowCounts.forEach((cnt, i) => {
@@ -2385,7 +2511,7 @@ KRA PIN: P051762237F</td>
         const tot = getProjectTotals();
         const weight = [...tot.beamMap.values()].reduce((a, r) => a + (r.lenMm / 1000) * r.pcs * PRICING.beamTonsPerM, 0) + (tot.totalBl450 || 0) * PRICING.bl450Tons + (tot.totalBl300 || 0) * PRICING.bl300Tons;
         const tx = (x, y, t, s = 13, w = 400) => `<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}">${esc(t)}</text>`;
-        o += box(20, 130) + tx(px + 8, 40, 'Loadings', 14, 700) + tx(px + 8, 60, 'Finishes: Screed & Insulation 150mm  2.01 kN/m²') + tx(px + 8, 78, 'Stud walls where shown 1.6 kN/m') + tx(px + 8, 100, 'Imposed Load', 13, 700) + tx(px + 8, 118, `${live} kN/m²`);
+        o += box(20, 130) + tx(px + 8, 40, 'Loadings', 14, 700) + tx(px + 8, 60, 'Finishes: Screed topping 50-75mm  1.80 kN/m²') + tx(px + 8, 78, 'Stud walls where shown 1.6 kN/m') + tx(px + 8, 100, 'Imposed Load', 13, 700) + tx(px + 8, 118, `${live} kN/m²`);
         const notes = ['1. Our quotation is based on this drawing. It is the client’s', 'responsibility to check the information on this drawing and', 'advise Easy Concrete of any errors or variations immediately.', '2. Stated loadings must not be exceeded.', '3. Over wider spans a levelling screed may be necessary.', '4. Minimum 50-75mm C20 concrete topping by client.', '5. Structural double beams take priority over pipe positions.', '6. Components and workmanship per our terms & conditions.'];
         o += box(158, 160) + tx(px + 8, 176, 'Notes', 14, 700) + notes.map((t, i) => tx(px + 8, 194 + i * 15, t, 11.5)).join('');
         const cols = sched.length > 14 ? 2 : 1, rows = Math.max(1, Math.ceil(sched.length / cols)), rh = Math.min(17, 250 / rows), sy = 330;
@@ -2394,15 +2520,15 @@ KRA PIN: P051762237F</td>
           + Array.from({ length: cols }, (_, cIdx) => ['Bay', 'Qty', 'Typ', 'Lgth'].map((t, i) => tx(px + 10 + cIdx * 225 + [0, 45, 90, 150][i], sy + 38, t, 12, 700)).join('')).join('')
           + sched.map((s, idx) => cell(s, idx % rows, Math.floor(idx / rows))).join('');
         const by = sy + 62 + rows * rh;
-        o += tx(px + 8, by + 6, 'Beam Lengths (50mm increments)', 15, 700);
+        o += tx(px + 8, by + 6, 'Beam Lengths (100mm increments)', 15, 700);
         o += box(by + 24, 46) + tx(px + 8, by + 44, `Floor Area  ${area.toFixed(2)} m²`) + tx(px + 200, by + 44, `Floor Weight  ${weight.toFixed(2)} tonnes`);
         const cust = $('custName').value, site = $('custLocation').value;
         o += box(by + 76, 26) + tx(px + 8, by + 94, `Client  ${cust}`) + box(by + 108, 26) + tx(px + 8, by + 126, `Site  ${site}`);
         const logo = document.querySelector('#quoteSheetContainer svg[aria-label="Easy Concrete"]');
         if (logo) o += logo.outerHTML.replace(/class="[^"]*"/, `x="${px + 8}" y="${by + 146}" width="150" height="82"`);
-        o += tx(px + 175, by + 168, 'Malindi Blocks & Pavers Ltd', 13, 700) + tx(px + 175, by + 186, 'P.O. Box 537, 80200 Malindi', 11.5) + tx(px + 175, by + 202, 'T: +254 737 366 552', 11.5) + tx(px + 175, by + 218, 'akassamjee@gmail.com', 11.5);
+        o += tx(px + 175, by + 168, 'Malindi Blocks & Pavers', 13, 700) + tx(px + 175, by + 186, 'P.O. Box 537, 80200 Malindi', 11.5) + tx(px + 175, by + 202, 'T: +254 737 366 552', 11.5) + tx(px + 175, by + 218, 'akassamjee@gmail.com', 11.5);
         const ty = H - 66;
-        o += box(ty, 50) + tx(px + 8, ty + 20, `Drawing No  ${$('jobRef').value}`, 13, 700) + tx(px + 190, ty + 20, 'Drawn By  ........', 12) + tx(px + 300, ty + 20, 'Checked By  ........', 12) + tx(px + 8, ty + 40, `Date  ${$('quoteDate').value}`, 12);
+        o += box(ty, 50) + tx(px + 8, ty + 20, `Drawing No  ${$('jobRef').value}`, 13, 700) + tx(px + 190, ty + 20, 'Drawn By  P.O', 12) + tx(px + 300, ty + 20, 'Checked By  P.O', 12) + tx(px + 8, ty + 40, `Date  ${$('quoteDate').value}`, 12);
         o += tx(ox, 62, `${[cust, site].filter(Boolean).join(' — ') || 'Floor layout'} — Floor Plan`, 20, 700) + tx(ox, 84, 'Dimensions in mm. Green = beam length (span) and bay width. Double lines = doubled beams.', 12);
         return `<svg id="dwSheet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="Arial, Helvetica, sans-serif" style="background:#fff;width:100%;max-width:1500px;margin:0 auto;display:block;border:1px solid #475569">${o}</svg>`;
       }
@@ -2455,24 +2581,30 @@ KRA PIN: P051762237F</td>
           else if (c === '20' && cur.pts.length) cur.pts[cur.pts.length - 1].y = parseFloat(v);
         }
         end();
-        const rects = [];
+        const rects = [], irregular = [];
         polys.forEach(p => {
-          let pts = p.pts; if (pts.length === 5) pts = pts.slice(0, 4);
-          if (pts.length !== 4) return;
+          let pts = p.pts.slice(), shut = p.closed;
+          if (pts.length > 3 && Math.hypot(pts[0].x - pts[pts.length - 1].x, pts[0].y - pts[pts.length - 1].y) < 1e-6) { pts.pop(); shut = true; }
+          if (pts.length < 3 || !shut) return;
           const xs = pts.map(q => q.x), ys = pts.map(q => q.y);
-          const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-          const tol = Math.max(x1 - x0, y1 - y0) * 0.01;
-          const ok = pts.every(q => (Math.abs(q.x - x0) < tol || Math.abs(q.x - x1) < tol) && (Math.abs(q.y - y0) < tol || Math.abs(q.y - y1) < tol));
-          if (ok && x1 - x0 > 0 && y1 - y0 > 0) rects.push({ x: x0, y: y0, w: x1 - x0, h: y1 - y0 });
+          const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), tol = Math.max(x1 - x0, y1 - y0) * 0.01;
+          const rect = pts.length === 4 && pts.every(q => (Math.abs(q.x - x0) < tol || Math.abs(q.x - x1) < tol) && (Math.abs(q.y - y0) < tol || Math.abs(q.y - y1) < tol));
+          if (x1 - x0 <= 0 || y1 - y0 <= 0) return;
+          if (rect) rects.push({ x: x0, y: y0, w: x1 - x0, h: y1 - y0 }); else irregular.push({ pts: pts.map(q => ({ x: q.x, y: q.y })) });
         });
         const clean = t => t.replace(/\\P/g, ' ').replace(/\\[A-Za-z][^;]*;/g, '').replace(/[{}]/g, '').trim();
-        return { rects, units, texts: texts.map(t => ({ x: t.x, y: t.y, s: clean(t.s) })).filter(t => t.s) };
+        return { rects, irregular, units, texts: texts.map(t => ({ x: t.x, y: t.y, s: clean(t.s) })).filter(t => t.s) };
       }
       const UNIT_MM = { 1: 25.4, 2: 304.8, 4: 1, 5: 10, 6: 1000 };
       function dxfToRoomsMm(res, unitSel) {
         let f = unitSel === 'auto' ? UNIT_MM[res.units] : { mm: 1, cm: 10, m: 1000 }[unitSel];
         if (!f) { const mx = Math.max(0, ...res.rects.map(r => Math.max(r.w, r.h))); f = mx < 100 ? 1000 : 1; }
         let r = res.rects.map(q => ({ x: q.x * f, y: q.y * f, w: q.w * f, h: q.h * f })).filter(q => q.w >= 900 && q.h >= 900 && q.w <= 15000 && q.h <= 15000);
+        (res.irregular || []).forEach(q => {
+          const pts = q.pts.map(p => ({ x: p.x * f, y: p.y * f })), xs = pts.map(p => p.x), ys = pts.map(p => p.y), x = Math.min(...xs), y = Math.min(...ys), w = Math.max(...xs) - x, h = Math.max(...ys) - y;
+          let a = 0; for (let i = 0; i < pts.length; i++) { const u = pts[i], v = pts[(i + 1) % pts.length]; a += u.x * v.y - v.x * u.y; }
+          if (w >= 900 && h >= 900 && w <= 15000 && h <= 15000 && Math.abs(a) / 2 > 1e6) r.push({ x, y, w, h, pts });
+        });
         r = r.filter((a, i) => !r.some((b, j) => j < i && Math.abs(a.x - b.x) < 20 && Math.abs(a.y - b.y) < 20 && Math.abs(a.w - b.w) < 20 && Math.abs(a.h - b.h) < 20));
         const inside = (a, b) => b.x >= a.x - 5 && b.y >= a.y - 5 && b.x + b.w <= a.x + a.w + 5 && b.y + b.h <= a.y + a.h + 5 && a !== b;
         r = r.filter(a => r.filter(b => inside(a, b)).length < 2).slice(0, 60);
@@ -2491,7 +2623,7 @@ KRA PIN: P051762237F</td>
         if (!bg) return;
         const K = cvs.width / (cvs.getBoundingClientRect().width || cvs.width);
         ctx.drawImage(bg, 0, 0);
-        rectsPx.forEach((r, i) => { ctx.fillStyle = 'rgba(234,88,12,.25)'; ctx.strokeStyle = '#ea580c'; ctx.lineWidth = 2 * K; ctx.fillRect(r.x, r.y, r.w, r.h); ctx.strokeRect(r.x, r.y, r.w, r.h);
+        rectsPx.forEach((r, i) => { ctx.fillStyle = 'rgba(234,88,12,.25)'; ctx.strokeStyle = '#ea580c'; ctx.lineWidth = 2 * K; if (r.pts) { ctx.beginPath(); r.pts.forEach((p, k) => k ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.closePath(); ctx.fill(); ctx.stroke(); } else { ctx.fillRect(r.x, r.y, r.w, r.h); ctx.strokeRect(r.x, r.y, r.w, r.h); }
           ctx.fillStyle = '#9a3412'; ctx.font = 'bold ' + 18 * K + 'px Arial'; ctx.fillText(String(i + 1) + (r.name ? ' ' + r.name : ''), r.x + 6 * K, r.y + 20 * K); });
         calPts.forEach(p => { ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(p.x, p.y, 5 * K, 0, 7); ctx.fill(); });
         if (calPts.length === 2) { ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 1.5 * K; ctx.beginPath(); ctx.moveTo(calPts[0].x, calPts[0].y); ctx.lineTo(calPts[1].x, calPts[1].y); ctx.stroke(); }
@@ -2646,7 +2778,7 @@ KRA PIN: P051762237F</td>
           const w = Math.max(800, r.wMm ? Math.round(r.wMm / 5) * 5 : r50(r.w * mpp)), h = Math.max(800, r.hMm ? Math.round(r.hMm / 5) * 5 : r50(r.h * mpp)), horiz = w <= h;
           return { id: 'bay-' + Date.now() + '-' + i, name: nm(r, i), type: 'slab', orient: horiz ? 'H' : 'V',
             x: r50((r.x - x0) * mpp) + 150, y: r50((yb - (r.y + r.h)) * mpp) + 150, w, h,
-            clearSpanMm: Math.min(w, h), bearingMm: 300, bayWidthMm: Math.max(1000, Math.max(w, h)), liveLoad: 1.5, arrangement: 'S400', rowOverrides: {} };
+            clearSpanMm: Math.min(w, h), bearingMm: 300, bayWidthMm: Math.max(1000, Math.max(w, h)), liveLoad: 1.5, arrangement: 'S400', rowOverrides: {}, ...(r.pts ? { pts: r.pts.map(p => ({ x: r50((p.x - x0) * mpp) + 150, y: r50((yb - p.y) * mpp) + 150 })) } : {}) };
         });
         state.activeBayId = state.bays[0].id;
         syncInputs(); renderAll(); close();
@@ -2663,7 +2795,7 @@ KRA PIN: P051762237F</td>
             const W = 1200, m = (maxX - minX) / (W - 80), H = Math.ceil((maxY - minY) / m) + 80;
             const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
             setBg(c, m); mode = 'draw';
-            rectsPx = rooms.map(r => ({ x: 40 + (r.x - minX) / m, y: 40 + (maxY - r.y - r.h) / m, w: r.w / m, h: r.h / m, name: r.name })); redraw();
+            rectsPx = rooms.map(r => ({ x: 40 + (r.x - minX) / m, y: 40 + (maxY - r.y - r.h) / m, w: r.w / m, h: r.h / m, name: r.name, pts: r.pts && r.pts.map(p => ({ x: 40 + (p.x - minX) / m, y: 40 + (maxY - p.y) / m })) })); redraw();
             say(`DXF read: ${rooms.length} rooms found. Check the preview, then press Create layout.`);
           } else if (name.endsWith('.pdf')) {
             say('Loading PDF…');
@@ -2697,7 +2829,7 @@ KRA PIN: P051762237F</td>
         const b = 'padding:6px 12px;border-radius:6px;font-weight:700;font-size:12px;background:#e2e8f0;color:#0f172a;margin-right:6px';
         ov.innerHTML = `<div style="max-width:1100px;margin:0 auto;background:#fff;border-radius:10px;padding:14px;font-family:system-ui,Arial,sans-serif;font-size:13px;color:#0f172a">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-size:15px">Import architectural / structural drawing</b><button id="impClose" style="${b}">Close</button></div>
-          <div style="color:#475569;margin-bottom:8px"><b>DXF</b> (from AutoCAD/ArchiCAD): rooms drawn as closed rectangles are turned into bays automatically.
+          <div style="color:#475569;margin-bottom:8px"><b>DXF</b> (from AutoCAD/ArchiCAD): rooms drawn as closed rectangles become bays, and closed irregular polylines become polyline bays.
             <b>PDF / PNG / JPG</b>: press <b>✨ Auto-detect</b> — it reads the room names (BEDROOM, KITCHEN…) and dimension text on the plan, outlines each room, works out the scale and matches sizes to the written dimensions. You can still set the scale by hand and click or draw any room it missed.</div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px">
             <input id="impFile" type="file" accept=".dxf,.pdf,.png,.jpg,.jpeg,.webp">
@@ -3135,7 +3267,7 @@ KRA PIN: P051762237F</td>
         const th = 'padding:3px 8px;border:1px solid #cbd5e1;text-align:', td = 'padding:2px 8px;border:1px solid #e2e8f0;';
         ov.innerHTML = `<div class="doc-card" style="max-width:980px;margin:0 auto;background:#fff;border-radius:10px;padding:16px;font-family:system-ui,Arial,sans-serif;font-size:12px;color:#0f172a;box-shadow:0 10px 40px rgba(0,0,0,.4)">
           <div class="no-print" style="text-align:right;margin-bottom:6px"><button data-a="print" class="${BTN}" style="padding:5px 12px;background:#ea580c;color:#fff;border:0">Print / Save PDF</button> <button data-a="close" class="${BTN}" style="padding:5px 12px">Close</button></div>
-          <div style="font-size:11px;color:#64748b">Malindi Blocks &amp; Pavers Ltd — Project stock documentation</div>
+          <div style="font-size:11px;color:#64748b">Malindi Blocks &amp; Pavers — Project stock documentation</div>
           <h2 style="font-size:18px;font-weight:800;margin:2px 0">${esc(key)}${p && p.customer ? ' — ' + esc(p.customer) : (g && g.cust ? ' — ' + esc(g.cust) : '')}</h2>
           <div style="color:#475569;margin-bottom:8px">${s.n ? `${s.n} transactions, ${esc(dmy(s.first))} to ${esc(dmy(s.last))}` : 'No stock movements recorded for this job.'}${L ? ` • Ledger: ${esc(L.name)} (to ${esc(L.asOf || '')})` : ' • No stock ledger loaded — upload the transactions PDF on the Stock Inventory tab.'}</div>
           <table style="width:100%;border-collapse:collapse;margin-bottom:10px"><tr style="background:#f1f5f9"><th style="${th}left">Quotation</th><th style="${th}right">Quoted</th><th style="${th}right">Issued (net of returns)</th><th style="${th}right">Difference</th></tr>
@@ -3191,10 +3323,10 @@ KRA PIN: P051762237F</td>
       const $ = id => document.getElementById(id);
       const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
       const f1 = (n, d = 2) => Number(n).toFixed(d);
-      const DOC_CSS = `@page a4{size:A4 portrait;margin:0}@page a3{size:A3 landscape;margin:0}
+      const DOC_CSS = `@page a4{size:A4 portrait;margin:0}@page a3{size:A3 landscape;margin:0}@page a4l{size:A4 landscape;margin:0}
         .dp{font-family:Calibri,Carlito,Arial,Helvetica,sans-serif;color:#000;font-size:11px;line-height:1.35}
         .dpage{background:#fff;box-sizing:border-box;margin:0 auto 14px;overflow:hidden;position:relative;box-shadow:0 2px 14px rgba(0,0,0,.35)}
-        .pg-a4{width:210mm;height:297mm;padding:12mm;page:a4}.pg-a3{width:420mm;height:297mm;padding:0;page:a3}
+        .pg-a4{width:210mm;height:297mm;padding:12mm;page:a4}.pg-a3{width:420mm;height:297mm;padding:0;page:a3}.pg-a4l{width:297mm;height:210mm;padding:8mm;page:a4l}.pg-a4l .ft{left:8mm;right:8mm;bottom:4mm}
         .pg-a3 svg{width:100%!important;max-width:none!important;height:100%!important;border:0!important;margin:0!important;display:block}
         .dp h1{font-size:17px;text-decoration:underline;text-align:center;margin:8px 0 10px}
         .dp table{border-collapse:collapse;width:100%}.dp td,.dp th{border:1px solid #000;padding:2px 6px;text-align:left;vertical-align:middle}
@@ -3209,9 +3341,9 @@ KRA PIN: P051762237F</td>
 
       const logo = () => { const l = document.querySelector('#quoteSheetContainer svg[aria-label="Easy Concrete"]'); return l ? l.outerHTML.replace(/class="[^"]*"/, 'width="130" height="71"') : ''; };
       const v = id => esc(($(id) || {}).value || '');
-      const head = title => `<div class="hd"><div>${logo()}</div><div style="text-align:right;font-size:10px"><b>Malindi Blocks &amp; Pavers Ltd</b><br>P.O. Box 537, 80200 Malindi, Kenya<br>Mobile: 0737 366 552<br>akassamjee@gmail.com</div></div>
+      const head = title => `<div class="hd"><div>${logo()}</div><div style="text-align:right;font-size:10px"><b>Malindi Blocks &amp; Pavers</b><br>P.O. Box 537, 80200 Malindi, Kenya<br>Mobile: 0737 366 552<br>akassamjee@gmail.com</div></div>
         <table style="margin-top:6px"><tr><th style="width:62px">Client</th><td>${v('custName')}</td><th style="width:96px">Job / Drawing No</th><td style="width:100px"><b>${v('jobRef')}</b></td></tr><tr><th>Site</th><td>${v('custLocation')}</td><th>Date</th><td>${v('quoteDate')}</td></tr></table><h1>${title}</h1>`;
-      const foot = n => `<div class="ft">Easy Concrete — Malindi Blocks &amp; Pavers Ltd • Generated by SlabPlan EVO${n ? ' • ' + n : ''} • Design checks use the reference span/load tables for the stated arrangement and must be verified by a qualified structural engineer before construction.</div>`;
+      const foot = n => `<div class="ft">Easy Concrete — Malindi Blocks &amp; Pavers • Generated by SlabPlan EVO${n ? ' • ' + n : ''} • Design checks use the reference span/load tables for the stated arrangement and must be verified by a qualified structural engineer before construction.</div>`;
       const wrap = (title, body, n) => ({ size: 'a4', html: head(title) + body + foot(n) });
 
       // ---- 1. calculation sheet (one per slab bay)
@@ -3228,7 +3360,7 @@ KRA PIN: P051762237F</td>
             <tr><th>Loading condition</th><td colspan="3"><b>Condition A</b> = dead weight of floor + finishes + UDL &nbsp;(${esc(occ)}, imposed load ${f1(qk, 1)} kN/m²)</td></tr></table>
           <div class="sec">Geometry</div>
           <table><tr><th>Clear span</th><td class="r">${bay.clearSpanMm} mm</td><th>Bearing</th><td class="r">${bay.bearingMm} mm</td><th>Effective span*</th><td class="r">${f1(leff * 1000, 0)} mm</td></tr>
-            <tr><th>Bay width</th><td class="r">${bay.bayWidthMm} mm</td><th>Beam spacing c/c</th><td class="r">${c.ccMm} mm</td><th>Beam rows</th><td class="r">${c.numRows}</td></tr>
+            <tr><th>Bay width</th><td class="r">${bay.bayWidthMm} mm</td><th>Beam spacing c/c</th><td class="r">${c.ccMm} mm${a.blockType === 'MIX' ? ' (avg of 450/300)' : ' (' + a.blockType.replace('BL-', '') + ' block)'}</td><th>Beam rows</th><td class="r">${c.numRows}</td></tr>
             <tr><th>Total beams</th><td class="r">${c.totalBeams}</td><th>Doubled rows</th><td class="r">${dbl}</td><th>Filler blocks</th><td class="r">${c.bl450 ? c.bl450 + ' × 450' : ''}${c.bl450 && c.bl300 ? ' + ' : ''}${c.bl300 ? c.bl300 + ' × 300' : ''}</td></tr></table>
           <div class="sec">Loads per m² of floor</div>
           <table><tr><th>Item</th><th class="r" style="width:120px">Service (kN/m²)</th><th class="r" style="width:120px">Ultimate (kN/m²)</th></tr>
@@ -3239,7 +3371,7 @@ KRA PIN: P051762237F</td>
             <tr><td>Line load on the row w = (${f1(gu + qu)} kN/m²) × ${f1(a.ccM, 3)} m</td><td class="r">${f1(wU, 3)} kN/m</td><td></td><td></td><td></td></tr>
             <tr><td>Bending moment wL²/8 (kNm)</td><td class="r">${f1(bmU)}</td><td class="r">${f1(nb * BM.Mu)}</td><td class="r">${f1(bmU / (nb * BM.Mu) * 100, 0)} %</td><td class="c ${bmU <= nb * BM.Mu ? 'ok' : 'bad'}">${bmU <= nb * BM.Mu ? 'OK' : 'EXCEEDS'}</td></tr>
             <tr><td>Shear wL/2 (kN)</td><td class="r">${f1(vU)}</td><td class="r">${f1(nb * BM.Vco)}</td><td class="r">${f1(vU / (nb * BM.Vco) * 100, 0)} %</td><td class="c ${vU <= nb * BM.Vco ? 'ok' : 'bad'}">${vU <= nb * BM.Vco ? 'OK' : 'EXCEEDS'}</td></tr></table>
-          <div style="font-size:10px;margin-top:2px">* Effective span taken as clear span + ${window.EVO_ENG.settings().add} mm. Capacities: Mu ${f1(BM.Mu, 2)} kNm and Vco ${f1(BM.Vco, 2)} kN per beam (Somers Engineering calculation; shear × ${window.EVO_ENG.settings().shear}). Load factors ${E.gG} / ${E.gQ}. Active deflection limits for ${f1(bay.clearSpanMm / 1000, 2)} m: L/500 = ${f1(bay.clearSpanMm / 500, 1)} mm, L/350 = ${f1(bay.clearSpanMm / 350, 1)} mm, L/250 = ${f1(bay.clearSpanMm / 250, 1)} mm (EN 15037-1, to be verified on the composite section).</div>
+          <div style="font-size:10px;margin-top:2px">* Effective span taken as clear span + ${window.EVO_ENG.settings().add} mm. Capacities: Mu ${f1(BM.Mu, 2)} kNm and Vco ${f1(BM.Vco, 2)} kN per beam (beam design calculation; shear × ${window.EVO_ENG.settings().shear}). Load factors ${E.gG} / ${E.gQ}. Active deflection limits for ${f1(bay.clearSpanMm / 1000, 2)} m: L/500 = ${f1(bay.clearSpanMm / 500, 1)} mm, L/350 = ${f1(bay.clearSpanMm / 350, 1)} mm, L/250 = ${f1(bay.clearSpanMm / 250, 1)} mm (EN 15037-1, to be verified on the composite section).</div>
           <div class="sec">Span check against the reference span/load table</div>
           <table><tr><th>Table / case</th><th>Mode</th><th class="r">Imposed load</th><th class="r">Max clear span</th><th class="r">Clear span</th><th class="r">Utilisation</th><th class="c">Result</th></tr>
             <tr><td>${esc(a.tableKey)} (${esc(a.blockType)})</td><td>${a.mode}</td><td class="r">${f1(qk, 1)} kN/m²</td><td class="r">${f1(c.maxSpan, 1)} m</td><td class="r">${f1(c.spanM, 3)} m</td><td class="r">${f1(c.util, 0)} %</td><td class="c ${c.pass ? 'ok' : 'bad'}">${c.pass ? 'OK' : 'EXCEEDS'}</td></tr></table>
@@ -3337,7 +3469,7 @@ KRA PIN: P051762237F</td>
         ov.style.display = 'block'; menu();
       }
       window.__docs = DOCS;
-      window.__docHelpers = { wrap, f1, esc, showCustom: pages => { DOCS.custom = { name: 'Beam design check', file: 'beam-check', pages: () => pages }; open(); view('custom'); } };
+      window.__docHelpers = { wrap, f1, esc, showCustom: (pages, name, file) => { DOCS.custom = { name: name || 'Beam design check', file: file || 'beam-check', pages: () => pages }; open(); view('custom'); } };
       window.addEventListener('DOMContentLoaded', () => {
         const a = $('printLayoutBtn'); if (!a) return;
         const b = document.createElement('button'); b.type = 'button'; b.textContent = '📄 Documents'; b.onclick = open;
@@ -3351,7 +3483,7 @@ KRA PIN: P051762237F</td>
       const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
       const f = (n, d = 2) => Number(n).toFixed(d);
       const SK = 'slabplan-eng-v1';
-      // Source: Somers Engineering Ltd, "T150 (4 wires)" section and beam calculation sheets (CoDa Structures drg 7741/001, 24.08.17).
+      // Source: the engineer's T150 (4 wires) section and beam calculation sheets (drg 7741/001, 24.08.17).
       const BEAM = {
         name: 'T150 (4 × 5.0 mm wires)', depth: 150, width: 119, bv: 60, bearing: 100, A: 12200, I: 23.151144e6, NAb: 63.627, Zt: 0.268037e6, Zb: 0.363857e6,
         weight: 0.294, fcu: 60, fci: 40, fpu: 1770, wires: '3 × 19.63 mm² at 25 mm + 1 × 19.63 mm² at 110 mm', Pk: 138.98, P4: 76.318,
@@ -3402,13 +3534,13 @@ KRA PIN: P051762237F</td>
           card('Engineering settings', `<div id="engSettings" class="flex flex-wrap items-center gap-4 text-xs">
             <label class="font-semibold">Load factors<select id="engFactors" class="ml-2 px-2 py-1 rounded border border-slate-300">${Object.entries(FACTORS).map(([k, x]) => `<option value="${k}" ${k === S.key ? 'selected' : ''}>${x.label}</option>`).join('')}</select></label>
             <label class="font-semibold">Moment capacity<select id="engMoment" class="ml-2 px-2 py-1 rounded border border-slate-300"><option value="calc" ${S.moment === 'calc' ? 'selected' : ''}>9.051 kNm (material factors 1.5 / 1.15)</option><option value="reduced" ${S.moment === 'reduced' ? 'selected' : ''}>9.5 kNm (reduced factors 1.4 / 1.10, EN 13369 Annex C)</option></select></label>
-            <label class="font-semibold">Shear capacity<select id="engShear" class="ml-2 px-2 py-1 rounded border border-slate-300"><option value="0.75" ${S.shear === 0.75 ? 'selected' : ''}>75 % of Vco (as Winfloor and EcoCast)</option><option value="1" ${S.shear === 1 ? 'selected' : ''}>100 % of Vco (as Somers)</option></select></label>
+            <label class="font-semibold">Shear capacity<select id="engShear" class="ml-2 px-2 py-1 rounded border border-slate-300"><option value="0.75" ${S.shear === 0.75 ? 'selected' : ''}>75 % of Vco (as Winfloor and EcoCast)</option><option value="1" ${S.shear === 1 ? 'selected' : ''}>100 % of Vco</option></select></label>
             <label class="font-semibold">Effective span<select id="engAdd" class="ml-2 px-2 py-1 rounded border border-slate-300"><option value="100" ${S.add === 100 ? 'selected' : ''}>clear + 100 mm</option><option value="200" ${S.add === 200 ? 'selected' : ''}>clear + 200 mm (EcoCast)</option></select></label></div>
             <div class="text-[11px] text-slate-500 mt-1">Design capacity now used: <b>${f(BEAM.Mu, 3)} kNm</b> moment, <b>${f(BEAM.Vco, 3)} kN</b> shear per beam. These settings drive the calculation sheets and the checker.</div>`) +
           card('Beam data library — ' + esc(BEAM.name), `<div class="grid md:grid-cols-2 gap-x-8"><table class="w-full text-xs"><tbody>
             ${tr('Depth × width', BEAM.depth + ' × ' + BEAM.width + ' mm', 'bearing ' + BEAM.bearing + ' mm')}${tr('Area A', '12,200 mm²')}${tr('Second moment I', '23.151 × 10⁶ mm⁴')}${tr('Neutral axis from base', '63.627 mm')}${tr('Zt / Zb', '0.268 / 0.364 × 10⁶ mm³')}${tr('Self-weight', '0.29 kN/m', '≈ 30 kg/m')}</tbody></table>
             <table class="w-full text-xs"><tbody>${tr('Concrete', 'fcu 60 / fci 40 N/mm²')}${tr('Tendons', '4 × 5.0 mm wires', 'fpu 1,770 N/mm²; Pk 138.98 kN')}${tr('Service moment MR', f(BEAM.MRserv, 3) + ' kNm')}${tr('Ultimate moment Mu', '9.051 kNm', '9.5 with reduced material factors')}${tr('Shear resistance Vco', '17.855 kN', '× 0.75 = 13.391 (EcoCast, Winfloor)')}${tr('Final prestress P4', '76.318 kN')}</tbody></table></div>
-            <p class="text-[11px] text-slate-500 mt-2">Source: Somers Engineering / CoDa Structures sheets 7741/001 (24.08.17). <b class="text-rose-700">That sheet is hand-stamped “TEST ONLY”</b> — confirm with your engineer that these properties apply to the beams you actually cast.</p>`) +
+            <p class="text-[11px] text-slate-500 mt-2">Source: the engineer’s beam calculation sheets 7741/001 (24.08.17). <b class="text-rose-700">That sheet is hand-stamped “TEST ONLY”</b> — confirm with your engineer that these properties apply to the beams you actually cast.</p>`) +
           card('Typical loads and limits used by the engineer', `<div class="grid md:grid-cols-2 gap-x-8"><table class="w-full text-xs"><tbody>${tr('Beam and block', '2.4 – 2.5 kN/m²')}${tr('Topping 50 mm', '1.2 kN/m²')}${tr('Floor finishes', '1.0 kN/m²', 'sometimes included in topping')}${tr('Partitions', '1.0 – 1.5 kN/m²')}${tr('Plaster 15 mm', '0.36 kN/m²')}${tr('Masonry wall', '20 kN/m³', '200 mm thick')}</tbody></table>
             <table class="w-full text-xs"><tbody>${tr('Imposed, residential', '1.5 kN/m²', 'BS 6399-1')}${tr('Imposed, shops', '3.0 kN/m²', 'BS 6399-1')}${tr('Beam + block c/c', '0.447 m')}${tr('Deflection limit, masonry partitions', 'L / 500', 'EN 15037-1 E.4.2.2')}${tr('Deflection limit, other partitions', 'L / 350')}${tr('Deflection limit, roofs', 'L / 250')}</tbody></table></div>`) +
           card('Beamtech 205 mm block prestressed rib — reference (Prokon CAPTAIN, EC2, April 2024)', `<div class="grid md:grid-cols-2 gap-x-8"><table class="w-full text-xs"><tbody>${tr('Rib', '100 mm web, 150 × 50 bottom flange', 'depth 280 mm incl. topping')}${tr('Area / I', '30,500 mm² / 213.81 × 10⁶ mm⁴')}${tr('Neutral axis (from soffit)', '130.6 mm')}${tr('Zt / Zb', '1.431 / 1.637 × 10⁶ mm³')}${tr('Span / loads', '5.2 m', 'dead 0.55, blocks 0.85, live 2.75 kN/m')}${tr('Prestress', '6 cables (4 + 2) of 5 mm wire')}</tbody></table>
@@ -3417,6 +3549,7 @@ KRA PIN: P051762237F</td>
           card('Other manufacturers’ load tables (guidance only)', `<p class="text-[11px] text-slate-500 mb-2">Maximum clear spans in metres by imposed load. Source notes: 10 kg blocks, 50 mm finishes (1.2 kN/m²) and 15 mm plaster (0.36 kN/m²); factors 1.35 / 1.5; concrete and steel factors reduced to 1.4 / 1.10; 150 mm beam Mu 9.5 kNm; walls and partitions designed separately. <b>Do not copy these spans for your beams without engineer confirmation.</b></p>${REFTABLES.map(t => `<div class="mb-3"><div class="text-xs font-bold text-slate-700 mb-1">${t.title}</div><div class="overflow-x-auto"><table class="text-xs border-collapse"><thead><tr class="bg-slate-100"><th class="border border-slate-300 px-2 py-1 text-left">Imposed load (kN/m²)</th>${t.cols.map((c, i) => `<th class="border border-slate-300 px-2 py-1">${t.heads ? t.heads[i] : 'Type ' + (i + 1)}</th>`).join('')}</tr></thead><tbody>${t.loads.map((l, i) => `<tr><td class="border border-slate-300 px-2 py-0.5 font-bold">${l.toFixed(1)}</td>${t.cols.map(c => `<td class="border border-slate-300 px-2 py-0.5 text-center font-mono-tech">${c[i].toFixed(2)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`).join('')}`) +
           card('Beam design check (engineer’s method)', `<div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs" id="engForm">
             ${[['L', 'Effective span (m)', 4.0], ['cc', 'Beam + block c/c (m)', 0.447], ['q', 'Imposed load (kN/m²)', 1.5], ['bb', 'Beam and block (kN/m²)', 2.4], ['top', 'Topping (kN/m²)', 1.2], ['fin', 'Finishes (kN/m²)', 1.0], ['part', 'Partitions (kN/m²)', 0], ['pl', 'Plaster (kN/m²)', 0.36], ['topT', 'Topping thickness (m)', 0.05]].map(([i, l, d]) => `<label class="flex flex-col font-semibold text-slate-600">${l}<input id="eng_${i}" type="number" step="any" value="${d}" class="mt-0.5 px-2 py-1 rounded border border-slate-300 font-mono-tech"></label>`).join('')}
+            <label class="flex flex-col font-semibold text-slate-600 col-span-2">Block and beam arrangement (sets spacing c/c)<select id="eng_arr" class="mt-0.5 px-2 py-1 rounded border border-slate-300">${Object.entries(ARRANGEMENTS).map(([k, a]) => `<option value="${k}" ${k === 'S400' ? 'selected' : ''}>${k} — ${a.blockType === 'MIX' ? '450 / 300 blocks' : a.blockType.replace('BL-', '') + ' block'}, c/c ${Math.round(a.ccM * 1000)} mm</option>`).join('')}<option value="custom">Custom spacing</option></select></label>
             <label class="flex flex-col font-semibold text-slate-600">Beams working together<select id="eng_n" class="mt-0.5 px-2 py-1 rounded border border-slate-300"><option value="0">Auto (beams required)</option>${[1, 2, 3, 4, 5, 6].map(n => `<option>${n}</option>`).join('')}</select></label>
             <label class="flex flex-col font-semibold text-slate-600">Wall<select id="eng_wall" class="mt-0.5 px-2 py-1 rounded border border-slate-300"><option value="none">None</option><option value="par">Parallel to the beams</option><option value="perp">Across the beams</option><option value="cluster">Directly on a double-beam cluster (no blocks between)</option></select></label>
             <label class="flex flex-col font-semibold text-slate-600">Wall thickness (m)<input id="eng_t" type="number" step="any" value="0.2" class="mt-0.5 px-2 py-1 rounded border border-slate-300 font-mono-tech"></label>
@@ -3429,9 +3562,13 @@ KRA PIN: P051762237F</td>
         $('engSettings').addEventListener('change', () => { window.EVO_ENG.update({ key: $('engFactors').value, moment: $('engMoment').value, shear: parseFloat($('engShear').value), add: parseInt($('engAdd').value, 10) });
           const keep = $('engForm') ? [...$('engForm').querySelectorAll('input,select')].map(e => e.type === 'checkbox' ? e.checked : e.value) : [];
           $('engCards').remove(); cards(); [...$('engForm').querySelectorAll('input,select')].forEach((e, i) => { if (e.type === 'checkbox') e.checked = keep[i]; else e.value = keep[i]; }); run(); if (window.renderAll) renderAll(); });
-        $('engForm').addEventListener('input', run); $('engForm').addEventListener('change', run); $('engPrint').onclick = sheet; run();
+        const applyArr = () => { const k = $('eng_arr').value; if (k === 'custom') return; const a = ARRANGEMENTS[k], c = calculateBay({ ...TEMPLATES.custom.bays[0], arrangement: k, clearSpanMm: 3000, bayWidthMm: 3000, w: 3000, h: 3000, orient: 'H', liveLoad: 1.5, rowOverrides: {} });
+          $('eng_cc').value = a.ccM.toFixed(3); $('eng_n').value = String(a.beamsPerRow); $('eng_bb').value = (c.ldBeams + c.ldBlocks).toFixed(2); };
+        $('engForm').addEventListener('change', e => { if (e.target.id === 'eng_arr') applyArr(); run(); });
+        $('engForm').addEventListener('input', e => { if (e.target.id === 'eng_cc') $('eng_arr').value = 'custom'; run(); });
+        $('engPrint').onclick = sheet; if ($('eng_arr').value !== 'custom') applyArr(); run();
       }
-      const read = () => { const n = id => parseFloat($('eng_' + id).value) || 0; return { L: n('L'), cc: n('cc'), q: n('q'), bb: n('bb'), top: n('top'), fin: n('fin'), part: n('part'), pl: n('pl'), topT: n('topT'), n: parseInt($('eng_n').value, 10) || 0, wall: $('eng_wall').value, t: n('t'), h: n('h'), gam: n('gam'), a: n('a'), self: $('eng_self').checked }; };
+      const read = () => { const n = id => parseFloat($('eng_' + id).value) || 0; return { L: n('L'), cc: n('cc'), q: n('q'), bb: n('bb'), top: n('top'), fin: n('fin'), part: n('part'), pl: n('pl'), topT: n('topT'), arr: $('eng_arr').value, n: parseInt($('eng_n').value, 10) || 0, wall: $('eng_wall').value, t: n('t'), h: n('h'), gam: n('gam'), a: n('a'), self: $('eng_self').checked }; };
       function run() {
         const v = read(), r = calc(v), E = r.E;
         if (r.cluster) { const c = r.cluster; $('engOut').innerHTML = `<div class="grid md:grid-cols-2 gap-x-8 gap-y-1"><div>Cluster of <b>${c.n}</b> beams, width <b>${f(c.b * 1000, 0)}</b> mm (no blocks between)</div><div>Wall line load = <b>${f(r.wallLine)}</b> kN/m</div>
@@ -3452,14 +3589,14 @@ KRA PIN: P051762237F</td>
             <div class="sec">Checks (one beam)</div><table><tr><th>Check</th><th class="r">Applied</th><th class="r">Capacity</th><th class="r">Use</th></tr><tr><td>Moment wL²/8 (kNm)</td><td class="r">${f(r.M)}</td><td class="r">${f(r.MRd)}</td><td class="r">${f(r.uM * 100, 1)} %</td></tr><tr><td>Shear wL/2 (kN)</td><td class="r">${f(r.V)}</td><td class="r">${f(r.VRd)}</td><td class="r">${f(r.uV * 100, 1)} %</td></tr></table>
             <p style="margin:6px 0"><span class="${r.ok ? 'ok' : 'bad'}">${r.ok ? 'OK in moment and shear.' : 'CAPACITY EXCEEDED.'}</span></p><div class="note">Topping: reinforce with mesh (e.g. A142) so it spreads the load. Capacities: Mu ${f(BEAM.Mu, 3)} kNm, shear ${f(BEAM.Vco, 3)} kN (shear factor ${window.EVO_ENG.settings().shear}).</div>`, 'Cluster check')]); return; }
         const rw = (a, b) => `<tr><td>${a}</td><td class="r">${b}</td></tr>`;
-        H.showCustom([H.wrap('Precast Beam Design Check', `<div class="sec">Basis</div><table>${rw('Beam', esc(BEAM.name))}${rw('Span', f(v.L, 3) + ' m')}${rw('Beam + block centres', f(v.cc, 3) + ' m')}${rw('Load factors', E.gG + ' dead / ' + E.gQ + ' imposed')}</table>
+        H.showCustom([H.wrap('Precast Beam Design Check', `<div class="sec">Basis</div><table>${rw('Beam', esc(BEAM.name))}${rw('Span', f(v.L, 3) + ' m')}${rw('Beam + block centres' + (v.arr !== 'custom' ? ' (' + v.arr + ')' : ''), f(v.cc, 3) + ' m')}${rw('Load factors', E.gG + ' dead / ' + E.gQ + ' imposed')}</table>
           <div class="sec">Loads (kN/m²)</div><table>${rw('Beam and block', f(v.bb))}${rw('Topping', f(v.top))}${rw('Finishes', f(v.fin))}${rw('Partitions', f(v.part))}${rw('Plaster', f(v.pl))}${rw('<b>Dead load Gk</b>', '<b>' + f(r.Gk) + '</b>')}${rw('Imposed load Qk', f(r.Qk))}${rw('<b>Factored load</b> = ' + E.gG + 'Gk + ' + E.gQ + 'Qk', '<b>' + f(E.gG * r.Gk + E.gQ * r.Qk) + '</b>')}</table>
           <div class="sec">Load on one beam row</div><table>${rw('Slab load = factored × ' + f(v.cc, 3) + (v.self ? ' + beam self-weight' : ''), f(r.wSlab) + ' kN/m')}${v.wall === 'par' ? rw(`Wall along the beams = ${E.gG} × ${v.t} × ${v.gam} × ${v.h}`, f(E.gG * r.wallLine) + ' kN/m') : ''}${v.wall === 'perp' ? rw(`Point load from wall = ${E.gG} × ${v.t} × ${v.gam} × ${v.h} × ${f(v.cc, 3)}, at ${f(v.a, 2)} m`, f(r.P) + ' kN') : ''}${rw('<b>Total UDL w</b>', '<b>' + f(r.w) + ' kN/m</b>')}</table>
           <div class="sec">Checks</div><table><tr><th>Check</th><th class="r">Applied</th><th class="r">Capacity (${r.n} beam${r.n > 1 ? 's' : ''})</th><th class="r">Use</th></tr>
           <tr><td>Moment ${v.wall === 'perp' ? 'wL²/8 + Pab/L' : 'wL²/8'} (kNm)</td><td class="r">${f(r.M)}</td><td class="r">${f(r.MRd)}</td><td class="r">${f(r.uM * 100, 0)} %</td></tr>
           <tr><td>Shear (kN)</td><td class="r">${f(r.V)}</td><td class="r">${f(r.VRd)}</td><td class="r">${f(r.uV * 100, 0)} %</td></tr></table>
           <p style="margin:6px 0"><b>Beams required: ${r.nReq}.</b> <span class="${r.ok ? 'ok' : 'bad'}">${r.ok ? 'OK in moment and shear.' : 'CAPACITY EXCEEDED.'}</span></p>
-          <div class="note">Beam capacities (${esc(BEAM.name)}): Mu = ${f(BEAM.Mu, 3)} kNm, Vco = ${f(BEAM.Vco, 3)} kN, from the Somers Engineering beam calculation (marked “test only”). Active deflection limits: L/500 = ${f(v.L * 2, 1)} mm, L/350 = ${f(v.L * 1000 / 350, 1)} mm, L/250 = ${f(v.L * 4, 1)} mm — to be verified on the composite section (EN 15037-1, E.4.2.3).</div>`, 'Beam check')]);
+          <div class="note">Beam capacities (${esc(BEAM.name)}): Mu = ${f(BEAM.Mu, 3)} kNm, Vco = ${f(BEAM.Vco, 3)} kN, from the engineer’s beam calculation. Active deflection limits: L/500 = ${f(v.L * 2, 1)} mm, L/350 = ${f(v.L * 1000 / 350, 1)} mm, L/250 = ${f(v.L * 4, 1)} mm — to be verified on the composite section (EN 15037-1, E.4.2.3).</div>`, 'Beam check')]);
       }
       window.addEventListener('DOMContentLoaded', cards);
     })();
@@ -3592,12 +3729,20 @@ KRA PIN: P051762237F</td>
       if (rawSet) Storage.prototype.setItem = function (k, v) { rawSet.call(this, k, v); if (!applying && WATCH.includes(k) && cfg.code) schedule(); };
 
       async function api(path, opt) {
-        const r = await fetch(path, { cache: 'no-store', ...opt }), ct = r.headers.get('content-type') || '';
-        if (!ct.includes('json')) throw new Error('The sync server was not found. Deploy worker.js with the D1 database (see SETUP.md).');
+        if (location.protocol === 'file:') throw new Error('This copy of the app is open as a file on your computer, so there is no sync server. Open the app from your deployed address (the workers.dev link) instead.');
+        let r; try { r = await fetch(path, { cache: 'no-store', ...opt }); } catch (e) { throw new Error('Could not reach the sync server (' + (e.message || 'no connection') + '). Check your internet connection.'); }
+        const ct = r.headers.get('content-type') || '';
+        if (!ct.includes('json')) {
+          let hint = ''; try { const t = (await r.clone().text()).slice(0, 400).toLowerCase(); if (r.redirected || t.includes('cloudflareaccess') || t.includes('cloudflare access')) hint = ' Cloudflare Access may be blocking /api: sign in again, and make sure the Access rule covers the whole site.'; } catch (e) {}
+          throw new Error(`There is no sync server at this address: it answered ${r.status} with a web page instead of data. The app needs the Worker and D1 database from the sync-backend folder (SETUP.md).${hint}`);
+        }
         return r;
       }
-      async function pull(code) { const r = await api('/api/projects/' + encodeURIComponent(code)); if (r.status === 404) return null; if (!r.ok) throw new Error('Server error ' + r.status); return r.json(); }
-      async function push(code, payload) { const r = await api('/api/projects', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code, name: 'SlabPlan workspace', payload }) }); if (!r.ok) throw new Error('Could not save to the server (' + r.status + ')'); }
+      const apiErr = async (r, what) => { const j = await r.json().catch(() => ({})); return new Error(j.error ? 'The sync server says: ' + j.error : what + ' (' + r.status + ')'); };
+      async function pull(code) { const r = await api('/api/projects/' + encodeURIComponent(code)); if (r.status === 404) return null; if (!r.ok) throw await apiErr(r, 'Could not read from the server'); return r.json(); }
+      async function push(code, payload) { const r = await api('/api/projects', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code, name: 'SlabPlan workspace', payload }) }); if (!r.ok) throw await apiErr(r, 'Could not save to the server'); }
+      let testMsg = '';
+      async function testConn() { try { const r = await api('/api/projects/PING-TEST-0000'); if (r.status === 404 || r.status === 200) return '✓ The sync server was found and the database answered.'; const j = await r.json().catch(() => ({})); return '✗ ' + (j.error || 'The server answered ' + r.status); } catch (e) { return '✗ ' + e.message; } }
 
       // newest copy of each project wins; deletions travel as tombstones; stock and ledger: newest wins
       function merge(L, R) {
@@ -3641,14 +3786,15 @@ KRA PIN: P051762237F</td>
         const p = $('syncPanel'); if (!p) return; const on = !!cfg.code, b = 'padding:6px 12px;border-radius:6px;border:1px solid #cbd5e1;background:#e2e8f0;font-weight:700;font-size:12px;cursor:pointer;margin-right:6px';
         p.querySelector('#syncBody').innerHTML = on ? `<div style="font-size:12px;color:#475569">Workspace code — type it on any device to share the same projects and stock:</div>
           <div style="font:800 20px ui-monospace,Consolas,monospace;margin:6px 0">${esc(cfg.code)}</div>
-          <div style="margin-bottom:8px"><button data-a="copy" style="${b}">Copy code</button><button data-a="sync" style="${b};background:#ea580c;color:#fff;border:0">Sync now</button><button data-a="off" style="${b}">Disconnect</button></div>
+          <div style="margin-bottom:8px"><button data-a="copy" style="${b}">Copy code</button><button data-a="sync" style="${b};background:#ea580c;color:#fff;border:0">Sync now</button><button data-a="off" style="${b}">Disconnect</button><button data-a="test" style="${b}">Test connection</button></div>
           <div style="font-size:12px">${status === 'syncing' ? 'Syncing…' : status === 'error' ? '<b style="color:#b91c1c">Problem:</b> ' + esc(err) : cfg.last ? 'Last synced ' + esc(new Date(cfg.last).toLocaleString()) : 'Not synced yet'}</div>
           <div style="font-size:11px;color:#64748b;margin-top:6px">Disconnecting keeps all data on this device. Deleted projects are removed on the other devices at their next sync.</div>`
           : `<div style="font-size:12px;color:#475569;margin-bottom:8px">Keep projects, stock and the stock ledger in the cloud so your phone, office computer and colleagues all see the same data.</div>
           <button data-a="create" style="${b};background:#ea580c;color:#fff;border:0">Create new workspace</button>
           <div style="margin:10px 0 4px;font-size:12px;font-weight:700">…or connect with an existing code</div>
-          <input id="syncCode" placeholder="SLAB-XXXXX-XXXXX" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;font:700 13px ui-monospace,Consolas,monospace;width:190px"> <button data-a="connect" style="${b}">Connect</button>
+          <input id="syncCode" placeholder="SLAB-XXXXX-XXXXX" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;font:700 13px ui-monospace,Consolas,monospace;width:190px"> <button data-a="connect" style="${b}">Connect</button> <button data-a="test" style="${b}">Test connection</button>
           ${status === 'error' ? `<div style="font-size:12px;margin-top:8px;color:#b91c1c">${esc(err)}</div>` : ''}`;
+        if (testMsg) p.querySelector('#syncBody').insertAdjacentHTML('beforeend', `<div style="font-size:12px;margin-top:8px;font-weight:700;color:${testMsg[0] === '✓' ? '#047857' : '#b91c1c'}">${esc(testMsg)}</div>`);
       }
       function openPanel() {
         if ($('syncPanel')) return;
@@ -3661,6 +3807,7 @@ KRA PIN: P051762237F</td>
           if (e.target === ov || a === 'close') { ov.remove(); return; }
           if (a === 'create') { cfg = { code: newCode(), last: '', known: [], deleted: {} }; saveCfg(); await run('create'); }
           else if (a === 'connect') { const c = ($('syncCode').value || '').trim().toUpperCase(); if (!/^[A-Z0-9-]{8,40}$/.test(c)) { err = 'That code does not look right.'; status = 'error'; paint(); return; } cfg = { code: c, last: '', known: [], deleted: {} }; saveCfg(); await run('connect'); if (status === 'error') { cfg.code = ''; saveCfg(); } }
+          else if (a === 'test') { testMsg = 'Testing…'; refresh(); testMsg = await testConn(); }
           else if (a === 'sync') await run('manual');
           else if (a === 'copy') { try { await navigator.clipboard.writeText(cfg.code); err = ''; } catch (er) {} }
           else if (a === 'off') { cfg = { code: '', last: '', known: [], deleted: {} }; saveCfg(); status = 'off'; err = ''; paint(); }
@@ -3670,6 +3817,97 @@ KRA PIN: P051762237F</td>
       window.addEventListener('DOMContentLoaded', () => { document.body.appendChild(pill); paint(); if (cfg.code) setTimeout(() => run('auto'), 1500); });
       document.addEventListener('visibilitychange', () => { if (!document.hidden && cfg.code) run('auto'); });
       window.__sync = { run, cfg: () => cfg };
+    })();
+
+    // ===== Polyline slab tools: draw, drag corners, edit coordinates =====
+    (function () {
+      const $ = id => document.getElementById(id);
+      const snap = v => Math.round(v / 50) * 50;
+      let draft = null, drag = null, raf = 0;
+      const setDraft = d => { draft = d; window.__polyDraft = !!d; const b = $('polyDrawBtn'); if (b) { b.textContent = d ? '✔ Finish (Enter) • Esc cancels' : '✎ Polyline bay'; b.className = d ? 'text-[11px] font-semibold text-white bg-sky-600 px-2 py-0.5 rounded' : 'text-[11px] font-semibold text-sky-700 hover:text-sky-800 px-2 py-0.5 rounded bg-sky-50 hover:bg-sky-100 transition-colors'; } };
+      const later = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; renderAll(); }); };
+      function planPt(e) {
+        const svg = $('slabCanvas'), v = window.__planView, m = svg.getScreenCTM(); if (!m || !v) return null;
+        const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const q = pt.matrixTransform(m.inverse());
+        return { x: v.minX + (q.x - v.originX) / v.scale, y: v.minY + (v.originY - q.y) / v.scale };
+      }
+      const toPx = p => { const v = window.__planView; return { x: v.originX + (p.x - v.minX) * v.scale, y: v.originY - (p.y - v.minY) * v.scale }; };
+      function snapped(e, prev) { let p = planPt(e); if (!p) return null; p = { x: snap(p.x), y: snap(p.y) }; if (e.shiftKey && prev) { if (Math.abs(p.x - prev.x) >= Math.abs(p.y - prev.y)) p.y = prev.y; else p.x = prev.x; } return p; }
+      window.__polyDraftSvg = (toX, toY) => {
+        if (!draft || !draft.pts.length) return '';
+        const pts = draft.pts.concat(draft.cur ? [draft.cur] : []);
+        return `<polyline points="${pts.map(p => toX(p.x).toFixed(1) + ',' + toY(p.y).toFixed(1)).join(' ')}" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="6 4"/>` +
+          draft.pts.map((p, i) => `<circle cx="${toX(p.x)}" cy="${toY(p.y)}" r="${i === 0 ? 7 : 4}" fill="${i === 0 ? '#0ea5e9' : '#fff'}" stroke="#0ea5e9" stroke-width="2"/>`).join('');
+      };
+      function finish(commit) {
+        const d = draft; setDraft(null);
+        if (commit && d && d.pts.length >= 3) {
+          const act = getActiveBay() || {}, pts = d.pts.map(p => ({ x: p.x, y: p.y })), b = polyBox(pts);
+          const bay = { id: 'bay-' + Date.now(), name: 'Slab ' + (state.bays.length + 1), type: 'slab', orient: b.w <= b.h ? 'H' : 'V', x: b.x, y: b.y, w: b.w, h: b.h, clearSpanMm: 3000, bearingMm: act.bearingMm || 300, bayWidthMm: 3000, liveLoad: act.liveLoad || 1.5, arrangement: act.arrangement || 'S400', rowOverrides: {}, pts };
+          state.bays.push(bay); state.activeBayId = bay.id;
+        }
+        renderAll(); syncInputs();
+      }
+      function parsePts(text) {
+        const pts = text.split(/\n/).map(l => l.trim().split(/[\s,;\t]+/).map(Number)).filter(a => a.length >= 2 && a.every(n => isFinite(n))).map(a => ({ x: a[0], y: a[1] }));
+        return pts.length >= 3 ? pts : null;
+      }
+      function ui() {
+        const bay = getActiveBay(), box = $('polyEdit'); if (!box || !bay) return;
+        if (bay.pts) {
+          const c = calculateBay(bay);
+          box.innerHTML = `<div class="text-slate-500 mb-1">Drag the orange corners on the plan. Double-click an edge to add a corner, double-click a corner to remove it. Or edit the corners below (mm, one per line):</div>
+            <textarea id="polyText" rows="6" class="w-full font-mono-tech text-[11px] border border-slate-300 rounded p-1">${bay.pts.map(p => Math.round(p.x) + ', ' + Math.round(p.y)).join('\n')}</textarea>
+            <div class="flex gap-1 mt-1"><button id="polyApply" class="px-2 py-1 rounded bg-slate-900 text-amber-400 font-semibold">Apply corners</button><button id="polyRect" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold">Make rectangle</button></div>
+            <div class="mt-1 text-slate-500">Area ${(polyArea(bay.pts) / 1e6).toFixed(1)} m²${bay.type === 'void' ? '' : ` • ${c.parts.length} beam length${c.parts.length > 1 ? 's' : ''} (${c.parts.map(q => q.code + '×' + q.pcs).join(', ')}) • longest ${c.spanM.toFixed(2)} m${c.cutRows ? ` • ${c.cutRows} row(s) too short for a beam` : ''}`}</div>`;
+          $('polyApply').onclick = () => { const p = parsePts($('polyText').value); if (!p) return alert('Enter at least three corners as: x, y'); bay.pts = p; renderAll(); syncInputs(); };
+          $('polyRect').onclick = () => { const b = polyBox(bay.pts); delete bay.pts; bay.x = b.x; bay.y = b.y; bay.w = b.w; bay.h = b.h; bay.clearSpanMm = Math.round(bay.orient === 'V' ? b.h : b.w); bay.bayWidthMm = Math.round(bay.orient === 'V' ? b.w : b.h); renderAll(); syncInputs(); };
+        } else {
+          box.innerHTML = '<button id="polyConvert" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold">Convert this bay to a polyline (edit its corners)</button>';
+          $('polyConvert').onclick = () => { bay.pts = [{ x: bay.x, y: bay.y }, { x: bay.x + bay.w, y: bay.y }, { x: bay.x + bay.w, y: bay.y + bay.h }, { x: bay.x, y: bay.y + bay.h }]; renderAll(); syncInputs(); };
+        }
+      }
+      const baseSync = syncInputs;
+      syncInputs = function () {
+        baseSync(); ui(); const bay = getActiveBay();
+        ['clearSpanInput', 'bayWidthInput'].forEach(id => { const el = $(id); if (el) { el.readOnly = !!(bay && bay.pts); el.style.opacity = bay && bay.pts ? '.6' : ''; el.title = bay && bay.pts ? 'Taken from the outline' : ''; } });
+      };
+      window.addEventListener('DOMContentLoaded', () => {
+        const svg = $('slabCanvas'), add = $('addBayBtn'), list = $('bayList'); if (!svg || !add || !list) return;
+        const btn = document.createElement('button'); btn.type = 'button'; btn.id = 'polyDrawBtn'; btn.onclick = () => { if (draft) finish(true); else { setDraft({ pts: [], cur: null }); renderAll(); } }; add.after(btn); setDraft(null);
+        const panel = document.createElement('div'); panel.id = 'polyPanel'; panel.className = 'mt-2 p-2 rounded-lg border border-slate-200 bg-white text-[11px]';
+        panel.innerHTML = '<div class="font-bold text-slate-800 mb-1">Irregular slab (polyline)</div><div id="polyEdit"></div>'; list.after(panel); ui();
+        svg.addEventListener('click', e => { if (draft) { e.stopPropagation(); e.preventDefault(); } }, true);
+        svg.addEventListener('pointerdown', e => {
+          if (draft) {
+            if (e.button !== 0) return; e.preventDefault(); const pts = draft.pts, p = snapped(e, pts[pts.length - 1]); if (!p) return;
+            if (pts.length >= 3) { const a = toPx(pts[0]), b = toPx(p), tol = 12 / (svg.getScreenCTM().a || 1); if (Math.hypot(a.x - b.x, a.y - b.y) < tol) { finish(true); return; } }
+            pts.push(p); renderAll(); return;
+          }
+          const h = e.target.closest && e.target.closest('.poly-vh'); if (h) { e.preventDefault(); e.stopPropagation(); drag = { i: +h.dataset.vi }; }
+        });
+        window.addEventListener('pointermove', e => {
+          if (drag) { const bay = getActiveBay(), p = snapped(e, null); if (bay && bay.pts && p) { bay.pts[drag.i] = p; later(); } }
+          else if (draft) { draft.cur = snapped(e, draft.pts[draft.pts.length - 1]); if (draft.pts.length) later(); }
+        });
+        window.addEventListener('pointerup', () => { if (drag) { drag = null; syncInputs(); } });
+        svg.addEventListener('dblclick', e => {
+          if (draft) { const q = draft.pts; if (q.length > 1 && q[q.length - 1].x === q[q.length - 2].x && q[q.length - 1].y === q[q.length - 2].y) q.pop(); finish(true); return; }
+          const bay = getActiveBay(); if (!bay || !bay.pts) return;
+          const h = e.target.closest && e.target.closest('.poly-vh');
+          if (h) { if (bay.pts.length > 3) { bay.pts.splice(+h.dataset.vi, 1); renderAll(); syncInputs(); } return; }
+          const p = planPt(e), v = window.__planView, tol = 14 / ((svg.getScreenCTM().a || 1) * v.scale); if (!p) return;
+          let best = null; bay.pts.forEach((a, i) => { const b = bay.pts[(i + 1) % bay.pts.length], dx = b.x - a.x, dy = b.y - a.y, L2 = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / L2)), q = { x: a.x + t * dx, y: a.y + t * dy }, d = Math.hypot(p.x - q.x, p.y - q.y); if (d <= tol && (!best || d < best.d)) best = { i, q, d }; });
+          if (best) { bay.pts.splice(best.i + 1, 0, { x: snap(best.q.x), y: snap(best.q.y) }); renderAll(); syncInputs(); }
+        });
+        document.addEventListener('keydown', e => {
+          if (!draft || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+          if (e.key === 'Enter') { e.preventDefault(); e.stopImmediatePropagation(); finish(true); }
+          else if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); finish(false); }
+          else if (e.key === 'Backspace') { e.preventDefault(); e.stopImmediatePropagation(); draft.pts.pop(); renderAll(); }
+          else if (['Delete', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); }
+        }, true);
+      });
     })();
   </script>
 </body>
